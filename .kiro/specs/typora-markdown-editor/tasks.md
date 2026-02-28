@@ -484,7 +484,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Ensure all tests still pass after refactoring
     - _Requirements: All_
 
-- [~] 14. Checkpoint - Ensure all tests pass
+- [x] 14. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 - [~] 15. Create extension documentation and packaging
