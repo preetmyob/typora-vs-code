@@ -66,7 +66,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run 100+ iterations
     - _Requirements: 4.3_
 
-- [-] 3. Implement platform detection and path resolution
+- [x] 3. Implement platform detection and path resolution
   - [x] 3.1 Write Gherkin feature file for platform detection (RED)
     - Create test/features/platformDetection.feature
     - Write scenarios for Windows, macOS, and Linux platform detection
@@ -142,7 +142,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run 100+ iterations
     - _Requirements: 7.3_
 
-- [ ] 5. Checkpoint - Ensure all tests pass
+- [-] 5. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 6. Implement Typora launcher with path resolution
