@@ -199,7 +199,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run 100+ iterations
     - _Requirements: 6.4_
 
-- [~] 7. Implement unsaved changes handling
+- [x] 7. Implement unsaved changes handling
   - [x] 7.1 Write Gherkin feature file for unsaved changes (RED)
     - Create test/features/unsavedChanges.feature
     - Write scenarios for prompt display, save action, discard action, cancel action
