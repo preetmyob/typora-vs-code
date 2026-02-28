@@ -212,7 +212,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run tests to confirm they fail
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
-  - [ ] 7.3 Create UnsavedChangesHandler interface and UnsavedChangesPrompt implementation (GREEN)
+  - [x] 7.3 Create UnsavedChangesHandler interface and UnsavedChangesPrompt implementation (GREEN)
     - Implement handleUnsavedChanges() to check document.isDirty
     - Display VS Code quick pick prompt with Save, Discard, Cancel options
     - Return SaveAction enum based on user choice
