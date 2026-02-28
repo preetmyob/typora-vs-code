@@ -7,15 +7,21 @@ import { UnsavedChangesHandler } from './unsavedChangesHandler';
 import { OpenInTyporaCommand } from './commandHandler';
 import { TyporaEditorButton } from './editorButtonProvider';
 
+// ========================================
+// Constants
+// ========================================
+
+/**
+ * Extension constants
+ */
+const EXTENSION_NAME = 'Typora Markdown Editor';
+const COMMAND_ID = 'typora-markdown-editor.openInTypora';
+const OUTPUT_CHANNEL_NAME = 'Typora Markdown Editor';
+
 /**
  * Extension output channel for logging
  */
 let outputChannel: vscode.OutputChannel;
-
-/**
- * Editor button provider instance
- */
-let editorButtonProvider: TyporaEditorButton;
 
 /**
  * Activates the Typora Markdown Editor extension
@@ -60,13 +66,15 @@ export function activate(context: vscode.ExtensionContext) {
     logComponentInitialized('Editor Change Listener');
 
     // Step 5: Register configuration change listener
-    const configChangeDisposable = registerConfigurationChangeListener(components.configManager);
+    const configChangeDisposable = registerConfigurationChangeListener(
+      components.configManager,
+      components.editorButtonProvider
+    );
     context.subscriptions.push(configChangeDisposable);
     logComponentInitialized('Configuration Change Listener');
 
-    // Step 6: Store editor button provider for cleanup
-    editorButtonProvider = components.editorButtonProvider;
-    context.subscriptions.push(editorButtonProvider);
+    // Step 6: Add editor button provider to subscriptions for cleanup
+    context.subscriptions.push(components.editorButtonProvider);
 
     // Update initial button visibility
     updateInitialButtonVisibility(components.editorButtonProvider);
@@ -173,7 +181,7 @@ function initializeComponents(): ExtensionComponents {
  */
 function registerOpenInTyporaCommand(commandHandler: OpenInTyporaCommand): vscode.Disposable {
   return vscode.commands.registerCommand(
-    'typora-markdown-editor.openInTypora',
+    COMMAND_ID,
     () => commandHandler.executeOpenInTypora()
   );
 }
@@ -200,14 +208,16 @@ function registerEditorChangeListener(editorButtonProvider: TyporaEditorButton):
  * Updates button visibility when configuration changes
  * 
  * @param configManager The configuration manager
+ * @param editorButtonProvider The button provider to update
  * @returns Disposable for the listener
  */
-function registerConfigurationChangeListener(configManager: ConfigurationManager): vscode.Disposable {
+function registerConfigurationChangeListener(
+  configManager: ConfigurationManager,
+  editorButtonProvider: TyporaEditorButton
+): vscode.Disposable {
   return configManager.onConfigurationChanged(() => {
-    if (editorButtonProvider) {
-      const editor = vscode.window.activeTextEditor;
-      editorButtonProvider.updateButtonVisibility(editor);
-    }
+    const editor = vscode.window.activeTextEditor;
+    editorButtonProvider.updateButtonVisibility(editor);
   });
 }
 
@@ -231,7 +241,7 @@ function updateInitialButtonVisibility(editorButtonProvider: TyporaEditorButton)
  * @returns The created output channel
  */
 function createOutputChannel(): vscode.OutputChannel {
-  return vscode.window.createOutputChannel('Typora Markdown Editor');
+  return vscode.window.createOutputChannel(OUTPUT_CHANNEL_NAME);
 }
 
 // ========================================
@@ -242,7 +252,7 @@ function createOutputChannel(): vscode.OutputChannel {
  * Logs the activation start
  */
 function logActivationStart(): void {
-  console.log('[Typora Markdown Editor] Activation started');
+  console.log(`[${EXTENSION_NAME}] Activation started`);
 }
 
 /**
@@ -251,14 +261,14 @@ function logActivationStart(): void {
  * @param componentName The name of the component
  */
 function logComponentInitialized(componentName: string): void {
-  console.log(`[Typora Markdown Editor] ${componentName} initialized`);
+  console.log(`[${EXTENSION_NAME}] ${componentName} initialized`);
 }
 
 /**
  * Logs the activation completion
  */
 function logActivationComplete(): void {
-  console.log('[Typora Markdown Editor] Activation completed successfully');
+  console.log(`[${EXTENSION_NAME}] Activation completed successfully`);
   if (outputChannel) {
     outputChannel.appendLine(`[${getTimestamp()}] Extension activated successfully`);
   }
@@ -268,7 +278,7 @@ function logActivationComplete(): void {
  * Logs the deactivation
  */
 function logDeactivation(): void {
-  console.log('[Typora Markdown Editor] Extension deactivated');
+  console.log(`[${EXTENSION_NAME}] Extension deactivated`);
   if (outputChannel) {
     outputChannel.appendLine(`[${getTimestamp()}] Extension deactivated`);
   }
@@ -293,10 +303,10 @@ function getTimestamp(): string {
  * @param error The error that occurred
  */
 function handleActivationError(error: any): void {
-  const errorMessage = `Failed to activate Typora Markdown Editor: ${error.message}`;
+  const errorMessage = `Failed to activate ${EXTENSION_NAME}: ${error.message}`;
   
   // Log to console
-  console.error('[Typora Markdown Editor] Activation error:', error);
+  console.error(`[${EXTENSION_NAME}] Activation error:`, error);
   
   // Log to output channel if available
   if (outputChannel) {
@@ -310,6 +320,6 @@ function handleActivationError(error: any): void {
   
   // Show error message to user
   vscode.window.showErrorMessage(
-    'Failed to activate Typora Markdown Editor extension. Check the output channel for details.'
+    `Failed to activate ${EXTENSION_NAME} extension. Check the output channel for details.`
   );
 }
