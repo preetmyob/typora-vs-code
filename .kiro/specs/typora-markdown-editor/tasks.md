@@ -414,7 +414,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Write scenarios for error notifications, logging, action buttons
     - _Requirements: 1.3, 3.3_
 
-  - [-] 12.2 Write step definitions for error handling (RED)
+  - [x] 12.2 Write step definitions for error handling (RED)
     - Create test/step-definitions/errorHandling.steps.ts
     - Implement Given/When/Then steps for error scenarios
     - Run tests to confirm they fail
