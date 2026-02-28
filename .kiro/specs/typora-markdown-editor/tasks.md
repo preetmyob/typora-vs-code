@@ -206,7 +206,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Write scenarios for save failure handling
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
-  - [ ] 7.2 Write step definitions for unsaved changes (RED)
+  - [x] 7.2 Write step definitions for unsaved changes (RED)
     - Create test/step-definitions/unsavedChanges.steps.ts
     - Implement Given/When/Then steps for unsaved changes scenarios
     - Run tests to confirm they fail
