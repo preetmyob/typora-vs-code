@@ -497,7 +497,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Document platform-specific considerations
     - _Requirements: All (user documentation)_
 
-  - [~] 15.2 Create CHANGELOG.md
+  - [x] 15.2 Create CHANGELOG.md
     - Document initial release features
     - _Requirements: All_
 
