@@ -241,7 +241,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run 100+ iterations
     - _Requirements: 5.1_
 
-  - [~] 7.7 Implement property test step definitions for Save Then Launch Workflow
+  - [x] 7.7 Implement property test step definitions for Save Then Launch Workflow
     - Add to test/step-definitions/unsavedChanges.property.steps.ts
     - **Property 7: Save Then Launch Workflow**
     - **Validates: Requirements 5.2**
