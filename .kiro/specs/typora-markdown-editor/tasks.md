@@ -393,7 +393,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Write scenarios for non-markdown file behavior, customization capability
     - _Requirements: 3.1, 3.2, 3.3, 3.4_
 
-  - [~] 11.2 Write step definitions for keyboard shortcut (RED)
+  - [x] 11.2 Write step definitions for keyboard shortcut (RED)
     - Create test/step-definitions/keyboardShortcut.steps.ts
     - Implement Given/When/Then steps for shortcut scenarios
     - Run tests to confirm they fail
