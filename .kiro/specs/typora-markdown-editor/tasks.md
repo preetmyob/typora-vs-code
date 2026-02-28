@@ -226,7 +226,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Ensure all tests still pass after refactoring
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
-  - [~] 7.5 Write Gherkin feature files for property tests (RED)
+  - [x] 7.5 Write Gherkin feature files for property tests (RED)
     - Create test/property/unsavedChanges.property.feature
     - Define scenarios for Properties 6, 7, 8, 9 (prompt, save, discard, cancel workflows)
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
