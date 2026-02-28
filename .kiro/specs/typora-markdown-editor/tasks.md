@@ -509,7 +509,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - _Requirements: All_
 
 - [~] 16. Final integration testing and validation
-  - [~] 16.1 Run end-to-end integration tests
+  - [x] 16.1 Run end-to-end integration tests
     - Test complete workflow on Windows platform
     - Test complete workflow on macOS platform
     - Test complete workflow on Linux platform
