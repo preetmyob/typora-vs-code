@@ -145,7 +145,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
 - [x] 5. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [~] 6. Implement Typora launcher with path resolution
+- [x] 6. Implement Typora launcher with path resolution
   - [x] 6.1 Write Gherkin feature file for Typora launcher (RED)
     - Create test/features/typoraLaunch.feature
     - Write scenarios for successful launch, path resolution, absolute path conversion
