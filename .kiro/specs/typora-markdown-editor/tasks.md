@@ -531,7 +531,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Test on all supported platforms
     - _Requirements: All_
 
-- [~] 17. Final checkpoint - Ensure all tests pass and extension is ready for release
+- [x] 17. Final checkpoint - Ensure all tests pass and extension is ready for release
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes
