@@ -426,7 +426,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run tests to confirm they pass
     - _Requirements: 1.3, 3.3_
 
-  - [-] 12.4 Implement error notification system (GREEN)
+  - [x] 12.4 Implement error notification system (GREEN)
     - Create error notification helper for Typora not found error
     - Create error notification helper for invalid file type error
     - Create error notification helper for file save error
