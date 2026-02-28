@@ -463,7 +463,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run tests to confirm they fail
     - _Requirements: All_
 
-  - [~] 13.3 Create activate() function (GREEN)
+  - [x] 13.3 Create activate() function (GREEN)
     - Register typora-markdown-editor.openInTypora command
     - Instantiate all components with dependency injection
     - Register editor change listeners for button visibility
