@@ -37,11 +37,7 @@ export class TyporaEditorButton implements EditorButtonProvider {
     private fileValidator: FileValidator,
     private configManager: IConfigurationManager
   ) {
-    // Register editor change listener
-    this.registerEditorChangeListener();
-    
-    // Register configuration change listener
-    this.registerConfigurationChangeListener();
+    this.initializeListeners();
   }
 
   /**
@@ -54,28 +50,79 @@ export class TyporaEditorButton implements EditorButtonProvider {
    * @param editor The active text editor, or undefined if no editor is active
    */
   updateButtonVisibility(editor: vscode.TextEditor | undefined): void {
-    // If no editor is active, button should not be visible
-    if (!editor) {
+    if (!this.hasActiveEditor(editor)) {
       return;
     }
 
-    // Check if the file is markdown
-    const isMarkdown = this.fileValidator.isMarkdownFile(editor.document);
-    
-    // Check if the button should be shown according to configuration
-    const config = this.configManager.getConfiguration();
-    const showButton = config.showEditorButton;
-    
-    // Button is visible only when both conditions are met
+    // Evaluate visibility conditions
     // Note: Actual visibility is controlled by VS Code's "when" clause in package.json
     // This method ensures the conditions are properly evaluated
-    const shouldBeVisible = isMarkdown && showButton;
+    const shouldBeVisible = this.shouldButtonBeVisible(editor);
     
     // The visibility is managed by VS Code's context system
-    // We don't need to explicitly show/hide the button here
     // The "when" clause in package.json handles that based on:
     // - resourceLangId == markdown
     // - config.typora-markdown-editor.showEditorButton
+  }
+
+  /**
+   * Determines if the button should be visible based on file type and configuration
+   * 
+   * @param editor The active text editor
+   * @returns true if both markdown file check and configuration check pass
+   * @private
+   */
+  private shouldButtonBeVisible(editor: vscode.TextEditor): boolean {
+    const isMarkdownFile = this.isMarkdownFile(editor);
+    const isButtonEnabled = this.isButtonEnabledInConfig();
+    
+    return isMarkdownFile && isButtonEnabled;
+  }
+
+  /**
+   * Checks if the active editor exists
+   * 
+   * @param editor The editor to check
+   * @returns true if editor is defined, false otherwise
+   * @private
+   */
+  private hasActiveEditor(editor: vscode.TextEditor | undefined): editor is vscode.TextEditor {
+    return editor !== undefined;
+  }
+
+  /**
+   * Checks if the current file is a markdown file
+   * 
+   * @param editor The active text editor
+   * @returns true if the file is markdown, false otherwise
+   * @private
+   */
+  private isMarkdownFile(editor: vscode.TextEditor): boolean {
+    return this.fileValidator.isMarkdownFile(editor.document);
+  }
+
+  /**
+   * Checks if the button is enabled in configuration
+   * 
+   * @returns true if showEditorButton setting is enabled, false otherwise
+   * @private
+   */
+  private isButtonEnabledInConfig(): boolean {
+    const config = this.configManager.getConfiguration();
+    return config.showEditorButton;
+  }
+
+  // ========================================
+  // Listener Registration
+  // ========================================
+
+  /**
+   * Initializes all event listeners
+   * @private
+   */
+  private initializeListeners(): void {
+    this.registerEditorChangeListener();
+    this.registerConfigurationChangeListener();
   }
 
   /**
@@ -88,7 +135,7 @@ export class TyporaEditorButton implements EditorButtonProvider {
       this.updateButtonVisibility(editor);
     });
     
-    this.disposables.push(disposable);
+    this.addDisposable(disposable);
   }
 
   /**
@@ -98,11 +145,31 @@ export class TyporaEditorButton implements EditorButtonProvider {
    */
   private registerConfigurationChangeListener(): void {
     const disposable = this.configManager.onConfigurationChanged(() => {
-      // Re-evaluate button visibility with current editor
-      const editor = vscode.window.activeTextEditor;
-      this.updateButtonVisibility(editor);
+      this.handleConfigurationChange();
     });
     
+    this.addDisposable(disposable);
+  }
+
+  /**
+   * Handles configuration changes by re-evaluating button visibility
+   * @private
+   */
+  private handleConfigurationChange(): void {
+    const editor = vscode.window.activeTextEditor;
+    this.updateButtonVisibility(editor);
+  }
+
+  // ========================================
+  // Resource Management
+  // ========================================
+
+  /**
+   * Adds a disposable to the internal collection
+   * @param disposable The disposable to track
+   * @private
+   */
+  private addDisposable(disposable: vscode.Disposable): void {
     this.disposables.push(disposable);
   }
 
