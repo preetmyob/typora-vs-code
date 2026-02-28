@@ -8,7 +8,7 @@
   },
   "then": {
     "type": "runCommand",
-    "command": "git rev-parse --git-dir > /dev/null 2>&1 || git init && git add -A && git diff --cached --quiet || git commit -m \"Auto-commit before major operation\""
+    "command": "git rev-parse --git-dir > /dev/null 2>&1 || git init && git add -A && git diff --cached --quiet || git commit -m \"Complete task: $KIRO_TASK_NAME\""
   },
   "workspaceFolderName": "typora-vs-code",
   "shortName": "git-safety-commit"
