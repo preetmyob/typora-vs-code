@@ -182,14 +182,19 @@ export class OpenInTyporaCommand implements CommandHandler {
 
   /**
    * Handle Typora launch error
-   * Shows error message and logs error with details
+   * Shows error message with action button and logs error with details
    */
   private async handleLaunchError(error: string | undefined, filePath: string): Promise<void> {
     const message = error || 'Failed to launch Typora. Please check that Typora is installed correctly.';
-    await this.showErrorMessage(message);
     
     // Determine error type based on error message
     const errorType = this.determineErrorType(error);
+    
+    // Show error with action button to open settings
+    const action = await vscode.window.showErrorMessage(message, 'Open Settings');
+    if (action === 'Open Settings') {
+      await vscode.commands.executeCommand('workbench.action.openSettings', '@ext:typora-markdown-editor');
+    }
     
     this.logError(
       errorType,
