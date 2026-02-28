@@ -19,9 +19,11 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
   - Set up package.json with extension metadata, activation events, and dependencies
   - Create directory structure: src/, test/features/, test/step-definitions/, test/property/, test/integration/
   - Configure Jest testing framework with VS Code extension test utilities
-  - Set up jest-cucumber or cucumber-js for BDD with Gherkin syntax support
-  - Set up fast-check for property-based testing
-  - Configure test scripts for running feature files with step definitions
+  - Install and configure jest-cucumber for BDD with Gherkin syntax support
+  - Install and configure fast-check for property-based testing
+  - Configure test scripts in package.json for running feature files with step definitions
+  - Set up jest.config.js to support .feature files and step definitions
+  - Create example feature file and step definition to verify BDD setup works
   - _Requirements: All (foundation for entire extension)_
 
 - [ ] 2. Implement core file validation module
@@ -49,15 +51,16 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Ensure all tests still pass after refactoring
     - _Requirements: 4.1, 4.2, 4.3, 4.4_
 
-  - [ ] 2.5 Write Gherkin feature file for property test: Language Mode Recognition
+  - [ ]* 2.5 Write Gherkin feature file for property test: Language Mode Recognition
     - Create test/property/fileRecognition.property.feature
     - **Property 5: Language Mode Recognition**
     - **Validates: Requirements 4.3**
     - Define scenario for generating random files with markdown language mode
     - _Requirements: 4.3_
 
-  - [ ] 2.6 Implement property test for Language Mode Recognition
-    - Create test/property/fileRecognition.property.test.ts
+  - [ ]* 2.6 Implement property test step definitions for Language Mode Recognition
+    - Create test/step-definitions/fileRecognition.property.steps.ts
+    - Implement Given/When/Then steps using fast-check for random generation
     - Generate random files with markdown language mode but non-standard extensions
     - Verify files are recognized as markdown
     - Run 100+ iterations
@@ -124,15 +127,16 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Ensure all tests still pass after refactoring
     - _Requirements: 7.1, 7.2, 7.3, 7.4_
 
-  - [ ] 4.5 Write Gherkin feature file for property test: Custom Path Override
+  - [ ]* 4.5 Write Gherkin feature file for property test: Custom Path Override
     - Create test/property/configuration.property.feature
     - **Property 11: Custom Path Override**
     - **Validates: Requirements 7.3**
     - Define scenario for generating random custom paths
     - _Requirements: 7.3_
 
-  - [ ] 4.6 Implement property test for Custom Path Override
-    - Create test/property/configuration.property.test.ts
+  - [ ]* 4.6 Implement property test step definitions for Custom Path Override
+    - Create test/step-definitions/configuration.property.steps.ts
+    - Implement Given/When/Then steps using fast-check for random generation
     - Generate random custom paths in configuration
     - Verify custom path is used instead of default search
     - Run 100+ iterations
@@ -169,25 +173,27 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Ensure all tests still pass after refactoring
     - _Requirements: 1.1, 1.2, 1.4, 6.4, 7.3_
 
-  - [ ] 6.5 Write Gherkin feature files for property tests (RED)
+  - [ ]* 6.5 Write Gherkin feature files for property tests (RED)
     - Create test/property/pathConversion.property.feature for Property 2
     - Create test/property/customPathFallback.property.feature for Property 10
     - Define scenarios for random path generation and verification
     - _Requirements: 1.4, 6.4_
 
-  - [ ] 6.6 Implement property test for Absolute Path Conversion
-    - Create test/property/pathConversion.property.test.ts
+  - [ ]* 6.6 Implement property test step definitions for Absolute Path Conversion
+    - Create test/step-definitions/pathConversion.property.steps.ts
     - **Property 2: Absolute Path Conversion**
     - **Validates: Requirements 1.4**
+    - Implement Given/When/Then steps using fast-check for random generation
     - Generate random relative paths, workspace-relative paths, absolute paths
     - Verify all paths are converted to absolute form before passing to Typora
     - Run 100+ iterations
     - _Requirements: 1.4_
 
-  - [ ] 6.7 Implement property test for Custom Path Fallback
-    - Create test/property/customPathFallback.property.test.ts
+  - [ ]* 6.7 Implement property test step definitions for Custom Path Fallback
+    - Create test/step-definitions/customPathFallback.property.steps.ts
     - **Property 10: Custom Path Fallback**
     - **Validates: Requirements 6.4**
+    - Implement Given/When/Then steps using fast-check for random generation
     - Generate random custom paths, simulate Typora not in default locations
     - Verify custom path is checked when defaults fail
     - Run 100+ iterations
@@ -220,42 +226,46 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Ensure all tests still pass after refactoring
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
-  - [ ] 7.5 Write Gherkin feature files for property tests (RED)
+  - [ ]* 7.5 Write Gherkin feature files for property tests (RED)
     - Create test/property/unsavedChanges.property.feature
     - Define scenarios for Properties 6, 7, 8, 9 (prompt, save, discard, cancel workflows)
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
-  - [ ] 7.6 Implement property test for Unsaved Changes Prompt
-    - Create test/property/unsavedChanges.property.test.ts
+  - [ ]* 7.6 Implement property test step definitions for Unsaved Changes Prompt
+    - Create test/step-definitions/unsavedChanges.property.steps.ts
     - **Property 6: Unsaved Changes Prompt**
     - **Validates: Requirements 5.1**
+    - Implement Given/When/Then steps using fast-check for random generation
     - Generate random markdown files with isDirty = true
     - Verify prompt is displayed before launching Typora
     - Run 100+ iterations
     - _Requirements: 5.1_
 
-  - [ ] 7.7 Implement property test for Save Then Launch Workflow
-    - Add to test/property/unsavedChanges.property.test.ts
+  - [ ]* 7.7 Implement property test step definitions for Save Then Launch Workflow
+    - Add to test/step-definitions/unsavedChanges.property.steps.ts
     - **Property 7: Save Then Launch Workflow**
     - **Validates: Requirements 5.2**
+    - Implement Given/When/Then steps using fast-check for random generation
     - Generate random dirty markdown files, user choice = save
     - Verify file is saved and Typora is launched
     - Run 100+ iterations
     - _Requirements: 5.2_
 
-  - [ ] 7.8 Implement property test for Discard Then Launch Workflow
-    - Add to test/property/unsavedChanges.property.test.ts
+  - [ ]* 7.8 Implement property test step definitions for Discard Then Launch Workflow
+    - Add to test/step-definitions/unsavedChanges.property.steps.ts
     - **Property 8: Discard Then Launch Workflow**
     - **Validates: Requirements 5.3**
+    - Implement Given/When/Then steps using fast-check for random generation
     - Generate random dirty markdown files, user choice = discard
     - Verify file is not saved and Typora is launched with saved version
     - Run 100+ iterations
     - _Requirements: 5.3_
 
-  - [ ] 7.9 Implement property test for Cancel Aborts Launch
-    - Add to test/property/unsavedChanges.property.test.ts
+  - [ ]* 7.9 Implement property test step definitions for Cancel Aborts Launch
+    - Add to test/step-definitions/unsavedChanges.property.steps.ts
     - **Property 9: Cancel Aborts Launch**
     - **Validates: Requirements 5.4**
+    - Implement Given/When/Then steps using fast-check for random generation
     - Generate random dirty markdown files, user choice = cancel
     - Verify Typora is not launched
     - Run 100+ iterations
@@ -288,15 +298,16 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Ensure all tests still pass after refactoring
     - _Requirements: 1.1, 1.2, 1.3_
 
-  - [ ] 8.5 Write Gherkin feature file for property test: Launch Command
+  - [ ]* 8.5 Write Gherkin feature file for property test: Launch Command
     - Create test/property/launchCommand.property.feature
     - **Property 1: Launch Command Passes Correct File Path**
     - **Validates: Requirements 1.1, 1.2**
     - Define scenario for random markdown files and trigger methods
     - _Requirements: 1.1, 1.2_
 
-  - [ ] 8.6 Implement property test for Launch Command
-    - Create test/property/launchCommand.property.test.ts
+  - [ ]* 8.6 Implement property test step definitions for Launch Command
+    - Create test/step-definitions/launchCommand.property.steps.ts
+    - Implement Given/When/Then steps using fast-check for random generation
     - Generate random markdown file paths, random trigger methods
     - Verify Typora is called with the correct file path argument
     - Run 100+ iterations
@@ -340,33 +351,36 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Ensure all tests still pass after refactoring
     - _Requirements: 2.1, 2.2, 2.4, 7.4_
 
-  - [ ] 10.6 Write Gherkin feature files for property tests (RED)
+  - [ ]* 10.6 Write Gherkin feature files for property tests (RED)
     - Create test/property/buttonVisibility.property.feature
     - Define scenarios for Properties 3, 4, 12 (button visibility, non-markdown files, setting independence)
     - _Requirements: 2.1, 2.2, 7.4_
 
-  - [ ] 10.7 Implement property test for Button Visibility
-    - Create test/property/buttonVisibility.property.test.ts
+  - [ ]* 10.7 Implement property test step definitions for Button Visibility
+    - Create test/step-definitions/buttonVisibility.property.steps.ts
     - **Property 3: Button Visibility for Markdown Files**
     - **Validates: Requirements 2.1**
+    - Implement Given/When/Then steps using fast-check for random generation
     - Generate random markdown files with various extensions and language modes
     - Verify button visibility state is true when file is active
     - Run 100+ iterations
     - _Requirements: 2.1_
 
-  - [ ] 10.8 Implement property test for Non-Markdown Files
-    - Add to test/property/buttonVisibility.property.test.ts
+  - [ ]* 10.8 Implement property test step definitions for Non-Markdown Files
+    - Add to test/step-definitions/buttonVisibility.property.steps.ts
     - **Property 4: Non-Markdown Files Disable Functionality**
     - **Validates: Requirements 2.2, 3.3, 4.4**
+    - Implement Given/When/Then steps using fast-check for random generation
     - Generate random non-markdown files
     - Verify button is hidden and shortcut shows appropriate message
     - Run 100+ iterations
     - _Requirements: 2.2, 3.3, 4.4_
 
-  - [ ] 10.9 Implement property test for Button Setting Independence
-    - Add to test/property/buttonVisibility.property.test.ts
+  - [ ]* 10.9 Implement property test step definitions for Button Setting Independence
+    - Add to test/step-definitions/buttonVisibility.property.steps.ts
     - **Property 12: Button Setting Independence**
     - **Validates: Requirements 7.4**
+    - Implement Given/When/Then steps using fast-check for random generation
     - Generate random configuration states with showEditorButton = false
     - Verify button is hidden but keyboard shortcut remains functional
     - Run 100+ iterations
@@ -522,13 +536,17 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
 
 ## Notes
 
+- All code MUST be developed using Test-Driven Development (TDD) with the red-green-refactor cycle
+- All tests MUST be written in Gherkin syntax using jest-cucumber for BDD
+- Property tests use fast-check for random generation within Gherkin step definitions
 - Tasks marked with `*` are optional and can be skipped for faster MVP
 - Each task references specific requirements for traceability
 - Checkpoints ensure incremental validation throughout development
 - Property tests validate universal correctness properties across all inputs
 - Unit tests validate specific examples, edge cases, and integration points
 - The extension uses TypeScript and VS Code Extension API
-- Testing uses Jest for unit tests and fast-check for property-based tests
+- Testing framework: Jest + jest-cucumber + fast-check
 - All platform-specific code is abstracted behind interfaces for testability
 - Configuration management follows VS Code's standard settings patterns
 - Error handling provides clear user feedback with actionable guidance
+- Feature files (.feature) provide living documentation that stays synchronized with code
