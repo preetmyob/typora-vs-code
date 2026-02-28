@@ -31,6 +31,18 @@ This app has the minimal ui. Cll Code should be modular, documented and easily u
 - Provide meaningful error messages
 - Log errors appropriately
 - Fail fast when appropriate
+- Never expose sensitive information in error messages
+- Validate all inputs before processing
+
+## Security
+- **Input Validation**: Validate and sanitize all user input
+- **Path Safety**: Use `path.join()` and validate file paths
+- **Command Execution**: Use `spawn()` with argument arrays, never concatenate user input
+- **Secrets**: Never hardcode secrets, use environment variables
+- **Dependencies**: Audit regularly with `npm audit`, minimize dependencies
+- **Code Review**: Review all code for security issues before merging
+
+See [security-practices.md](./security-practices.md) for detailed security guidelines.
 
 ## Documentation
 - Document public APIs and complex functions
