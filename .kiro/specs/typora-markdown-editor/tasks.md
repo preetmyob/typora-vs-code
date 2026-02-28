@@ -305,7 +305,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Define scenario for random markdown files and trigger methods
     - _Requirements: 1.1, 1.2_
 
-  - [~] 8.6 Implement property test step definitions for Launch Command
+  - [x] 8.6 Implement property test step definitions for Launch Command
     - Create test/step-definitions/launchCommand.property.steps.ts
     - Implement Given/When/Then steps using fast-check for random generation
     - Generate random markdown file paths, random trigger methods
