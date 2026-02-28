@@ -172,10 +172,22 @@ interface PlatformHandler {
 }
 ```
 
-**Platform-Specific Paths:**
-- Windows: `C:\Program Files\Typora\Typora.exe`, `%LOCALAPPDATA%\Programs\Typora\Typora.exe`
-- macOS: `/Applications/Typora.app`
-- Linux: `/usr/bin/typora`, `/usr/local/bin/typora`, `~/.local/bin/typora`
+**Platform-Specific Launch Commands:**
+
+Based on official Typora documentation (https://support.typora.io/Use-Typora-From-Shell-or-cmd/):
+
+- **Windows**: 
+  - Primary: `start <filepath>` (uses default .md file association)
+  - Fallback: `typora <filepath>` (if typora.exe is in PATH)
+  
+- **macOS**: 
+  - Primary: `open -a typora <filepath>` (recommended approach)
+  - Fallback: `open <filepath>` (if Typora is default .md editor)
+  
+- **Linux**: 
+  - Primary: `typora <filepath>` (assumes typora is in PATH)
+
+The extension uses OS-specific commands rather than hardcoded installation paths, allowing the system to locate Typora through PATH or file associations. Users can configure a custom command via the `typoraPath` setting if needed.
 
 ### Configuration Manager
 

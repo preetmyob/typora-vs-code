@@ -4,6 +4,8 @@
 
 This document specifies requirements for a VS Code extension that enables developers to open markdown files in the Typora application directly from the editor. The extension provides a seamless workflow for editing markdown files externally without relying on VS Code's split-screen preview mode.
 
+**Reference Documentation:** Official Typora command-line usage guide: https://support.typora.io/Use-Typora-From-Shell-or-cmd/
+
 ## Glossary
 
 - **Extension**: The VS Code extension being developed
