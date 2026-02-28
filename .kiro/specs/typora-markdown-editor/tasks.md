@@ -437,7 +437,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run tests to confirm they pass
     - _Requirements: 1.3, 3.3_
 
-  - [~] 12.5 Implement extension output channel for logging (GREEN)
+  - [-] 12.5 Implement extension output channel for logging (GREEN)
     - Create output channel named "Typora Markdown Editor"
     - Implement logging helper with timestamp, error type, message, stack trace
     - Log all errors with context information (file path, platform, configuration)
