@@ -221,7 +221,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run tests to confirm they pass
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
-  - [~] 7.4 Refactor unsaved changes handler (REFACTOR)
+  - [x] 7.4 Refactor unsaved changes handler (REFACTOR)
     - Extract prompt logic, improve error handling
     - Ensure all tests still pass after refactoring
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
