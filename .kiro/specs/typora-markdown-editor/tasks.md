@@ -339,7 +339,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run tests to confirm they pass
     - _Requirements: 2.1, 2.2, 2.4, 7.4_
 
-  - [~] 10.4 Configure button in package.json contributions (GREEN)
+  - [x] 10.4 Configure button in package.json contributions (GREEN)
     - Add command definition with title "Open in Typora" and icon
     - Add editor/title menu contribution with markdown language context
     - Add "when" clause: resourceLangId == markdown && config.typora-markdown-editor.showEditorButton
