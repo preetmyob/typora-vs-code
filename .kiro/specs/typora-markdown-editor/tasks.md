@@ -324,7 +324,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Write scenarios for editor change listener
     - _Requirements: 2.1, 2.2, 2.4, 7.4_
 
-  - [~] 10.2 Write step definitions for UI components (RED)
+  - [x] 10.2 Write step definitions for UI components (RED)
     - Create test/step-definitions/uiComponents.steps.ts
     - Implement Given/When/Then steps for UI scenarios
     - Run tests to confirm they fail
