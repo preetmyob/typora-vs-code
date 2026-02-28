@@ -408,7 +408,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - _Requirements: 3.1, 3.2, 3.3, 3.4_
 
 - [~] 12. Implement comprehensive error handling
-  - [~] 12.1 Write Gherkin feature file for error handling (RED)
+  - [x] 12.1 Write Gherkin feature file for error handling (RED)
     - Create test/features/errorHandling.feature
     - Write scenarios for each error type: TyporaNotFound, InvalidFile, LaunchFailed, SaveFailed
     - Write scenarios for error notifications, logging, action buttons
