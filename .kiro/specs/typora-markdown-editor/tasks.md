@@ -356,7 +356,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Define scenarios for Properties 3, 4, 12 (button visibility, non-markdown files, setting independence)
     - _Requirements: 2.1, 2.2, 7.4_
 
-  - [~] 10.7 Implement property test step definitions for Button Visibility
+  - [x] 10.7 Implement property test step definitions for Button Visibility
     - Create test/step-definitions/buttonVisibility.property.steps.ts
     - **Property 3: Button Visibility for Markdown Files**
     - **Validates: Requirements 2.1**
