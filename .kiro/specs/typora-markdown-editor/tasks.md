@@ -168,7 +168,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run tests to confirm they pass
     - _Requirements: 1.1, 1.2, 1.4, 6.4, 7.3_
 
-  - [ ] 6.4 Refactor Typora launcher (REFACTOR)
+  - [x] 6.4 Refactor Typora launcher (REFACTOR)
     - Extract path resolution logic, improve error handling
     - Ensure all tests still pass after refactoring
     - _Requirements: 1.1, 1.2, 1.4, 6.4, 7.3_
