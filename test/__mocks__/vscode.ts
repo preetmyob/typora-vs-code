@@ -32,3 +32,10 @@ export interface TextDocument {
 export const window = {
   activeTextEditor: undefined as any
 };
+
+export const workspace = {
+  getConfiguration: jest.fn().mockReturnValue({
+    get: jest.fn()
+  }),
+  onDidChangeConfiguration: jest.fn()
+};

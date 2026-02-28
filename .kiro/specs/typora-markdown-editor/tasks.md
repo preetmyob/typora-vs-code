@@ -100,20 +100,20 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Ensure all tests still pass after refactoring
     - _Requirements: 6.1, 6.2, 6.3_
 
-- [~] 4. Implement configuration management
+- [ ] 4. Implement configuration management
   - [x] 4.1 Write Gherkin feature file for configuration (RED)
     - Create test/features/configuration.feature
     - Write scenarios for reading typoraPath and showEditorButton settings
     - Write scenarios for configuration change listeners
     - _Requirements: 7.1, 7.2, 7.3, 7.4_
 
-  - [~] 4.2 Write step definitions for configuration (RED)
+  - [x] 4.2 Write step definitions for configuration (RED)
     - Create test/step-definitions/configurationManager.steps.ts
     - Implement Given/When/Then steps for configuration scenarios
     - Run tests to confirm they fail
     - _Requirements: 7.1, 7.2, 7.3, 7.4_
 
-  - [~] 4.3 Create ConfigurationManager interface and implementation (GREEN)
+  - [ ] 4.3 Create ConfigurationManager interface and implementation (GREEN)
     - Implement getConfiguration() to read VS Code workspace settings
     - Define configuration schema in package.json contributions
     - Add typoraPath setting (string, optional)
@@ -122,19 +122,19 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run tests to confirm they pass
     - _Requirements: 7.1, 7.2, 7.3, 7.4_
 
-  - [~] 4.4 Refactor configuration manager (REFACTOR)
+  - [ ] 4.4 Refactor configuration manager (REFACTOR)
     - Improve code structure and error handling
     - Ensure all tests still pass after refactoring
     - _Requirements: 7.1, 7.2, 7.3, 7.4_
 
-  - [~] 4.5 Write Gherkin feature file for property test: Custom Path Override
+  - [ ] 4.5 Write Gherkin feature file for property test: Custom Path Override
     - Create test/property/configuration.property.feature
     - **Property 11: Custom Path Override**
     - **Validates: Requirements 7.3**
     - Define scenario for generating random custom paths
     - _Requirements: 7.3_
 
-  - [~] 4.6 Implement property test step definitions for Custom Path Override
+  - [ ] 4.6 Implement property test step definitions for Custom Path Override
     - Create test/step-definitions/configuration.property.steps.ts
     - Implement Given/When/Then steps using fast-check for random generation
     - Generate random custom paths in configuration
@@ -142,24 +142,24 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run 100+ iterations
     - _Requirements: 7.3_
 
-- [~] 5. Checkpoint - Ensure all tests pass
+- [ ] 5. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [~] 6. Implement Typora launcher with path resolution
-  - [~] 6.1 Write Gherkin feature file for Typora launcher (RED)
+- [ ] 6. Implement Typora launcher with path resolution
+  - [ ] 6.1 Write Gherkin feature file for Typora launcher (RED)
     - Create test/features/typoraLaunch.feature
     - Write scenarios for successful launch, path resolution, absolute path conversion
     - Write scenarios for error cases: Typora not found, invalid paths
     - _Requirements: 1.1, 1.2, 1.4, 6.4, 7.3_
 
-  - [~] 6.2 Write step definitions for Typora launcher (RED)
+  - [ ] 6.2 Write step definitions for Typora launcher (RED)
     - Create test/step-definitions/typoraLauncher.steps.ts
     - Implement Given/When/Then steps for launcher scenarios
     - Mock child_process.spawn for process testing
     - Run tests to confirm they fail
     - _Requirements: 1.1, 1.2, 1.4, 6.4, 7.3_
 
-  - [~] 6.3 Create TyporaLauncher interface and PlatformAwareTyporaLauncher implementation (GREEN)
+  - [ ] 6.3 Create TyporaLauncher interface and PlatformAwareTyporaLauncher implementation (GREEN)
     - Implement launch() method that orchestrates platform detection and execution
     - Implement path resolution logic: check custom path first, then default locations
     - Implement absolute path conversion for file paths
@@ -168,18 +168,18 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run tests to confirm they pass
     - _Requirements: 1.1, 1.2, 1.4, 6.4, 7.3_
 
-  - [~] 6.4 Refactor Typora launcher (REFACTOR)
+  - [ ] 6.4 Refactor Typora launcher (REFACTOR)
     - Extract path resolution logic, improve error handling
     - Ensure all tests still pass after refactoring
     - _Requirements: 1.1, 1.2, 1.4, 6.4, 7.3_
 
-  - [~] 6.5 Write Gherkin feature files for property tests (RED)
+  - [ ] 6.5 Write Gherkin feature files for property tests (RED)
     - Create test/property/pathConversion.property.feature for Property 2
     - Create test/property/customPathFallback.property.feature for Property 10
     - Define scenarios for random path generation and verification
     - _Requirements: 1.4, 6.4_
 
-  - [~] 6.6 Implement property test step definitions for Absolute Path Conversion
+  - [ ] 6.6 Implement property test step definitions for Absolute Path Conversion
     - Create test/step-definitions/pathConversion.property.steps.ts
     - **Property 2: Absolute Path Conversion**
     - **Validates: Requirements 1.4**
@@ -189,7 +189,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run 100+ iterations
     - _Requirements: 1.4_
 
-  - [~] 6.7 Implement property test step definitions for Custom Path Fallback
+  - [ ] 6.7 Implement property test step definitions for Custom Path Fallback
     - Create test/step-definitions/customPathFallback.property.steps.ts
     - **Property 10: Custom Path Fallback**
     - **Validates: Requirements 6.4**
@@ -199,20 +199,20 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run 100+ iterations
     - _Requirements: 6.4_
 
-- [~] 7. Implement unsaved changes handling
-  - [~] 7.1 Write Gherkin feature file for unsaved changes (RED)
+- [ ] 7. Implement unsaved changes handling
+  - [ ] 7.1 Write Gherkin feature file for unsaved changes (RED)
     - Create test/features/unsavedChanges.feature
     - Write scenarios for prompt display, save action, discard action, cancel action
     - Write scenarios for save failure handling
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
-  - [~] 7.2 Write step definitions for unsaved changes (RED)
+  - [ ] 7.2 Write step definitions for unsaved changes (RED)
     - Create test/step-definitions/unsavedChanges.steps.ts
     - Implement Given/When/Then steps for unsaved changes scenarios
     - Run tests to confirm they fail
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
-  - [~] 7.3 Create UnsavedChangesHandler interface and UnsavedChangesPrompt implementation (GREEN)
+  - [ ] 7.3 Create UnsavedChangesHandler interface and UnsavedChangesPrompt implementation (GREEN)
     - Implement handleUnsavedChanges() to check document.isDirty
     - Display VS Code quick pick prompt with Save, Discard, Cancel options
     - Return SaveAction enum based on user choice
@@ -221,17 +221,17 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run tests to confirm they pass
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
-  - [~] 7.4 Refactor unsaved changes handler (REFACTOR)
+  - [ ] 7.4 Refactor unsaved changes handler (REFACTOR)
     - Extract prompt logic, improve error handling
     - Ensure all tests still pass after refactoring
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
-  - [~] 7.5 Write Gherkin feature files for property tests (RED)
+  - [ ] 7.5 Write Gherkin feature files for property tests (RED)
     - Create test/property/unsavedChanges.property.feature
     - Define scenarios for Properties 6, 7, 8, 9 (prompt, save, discard, cancel workflows)
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
-  - [~] 7.6 Implement property test step definitions for Unsaved Changes Prompt
+  - [ ] 7.6 Implement property test step definitions for Unsaved Changes Prompt
     - Create test/step-definitions/unsavedChanges.property.steps.ts
     - **Property 6: Unsaved Changes Prompt**
     - **Validates: Requirements 5.1**
@@ -241,7 +241,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run 100+ iterations
     - _Requirements: 5.1_
 
-  - [~] 7.7 Implement property test step definitions for Save Then Launch Workflow
+  - [ ] 7.7 Implement property test step definitions for Save Then Launch Workflow
     - Add to test/step-definitions/unsavedChanges.property.steps.ts
     - **Property 7: Save Then Launch Workflow**
     - **Validates: Requirements 5.2**
@@ -251,7 +251,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run 100+ iterations
     - _Requirements: 5.2_
 
-  - [~] 7.8 Implement property test step definitions for Discard Then Launch Workflow
+  - [ ] 7.8 Implement property test step definitions for Discard Then Launch Workflow
     - Add to test/step-definitions/unsavedChanges.property.steps.ts
     - **Property 8: Discard Then Launch Workflow**
     - **Validates: Requirements 5.3**
@@ -261,7 +261,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run 100+ iterations
     - _Requirements: 5.3_
 
-  - [~] 7.9 Implement property test step definitions for Cancel Aborts Launch
+  - [ ] 7.9 Implement property test step definitions for Cancel Aborts Launch
     - Add to test/step-definitions/unsavedChanges.property.steps.ts
     - **Property 9: Cancel Aborts Launch**
     - **Validates: Requirements 5.4**
@@ -271,20 +271,20 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run 100+ iterations
     - _Requirements: 5.4_
 
-- [~] 8. Implement command handler and orchestration
-  - [~] 8.1 Write Gherkin feature file for command handler (RED)
+- [ ] 8. Implement command handler and orchestration
+  - [ ] 8.1 Write Gherkin feature file for command handler (RED)
     - Create test/features/commandHandling.feature
     - Write scenarios for successful execution, error handling, workflow integration
     - Write scenarios for error logging
     - _Requirements: 1.1, 1.2, 1.3_
 
-  - [~] 8.2 Write step definitions for command handler (RED)
+  - [ ] 8.2 Write step definitions for command handler (RED)
     - Create test/step-definitions/commandHandler.steps.ts
     - Implement Given/When/Then steps for command handler scenarios
     - Run tests to confirm they fail
     - _Requirements: 1.1, 1.2, 1.3_
 
-  - [~] 8.3 Create CommandHandler interface and OpenInTyporaCommand implementation (GREEN)
+  - [ ] 8.3 Create CommandHandler interface and OpenInTyporaCommand implementation (GREEN)
     - Implement executeOpenInTypora() method
     - Orchestrate workflow: validate file → handle unsaved changes → launch Typora
     - Inject dependencies: FileValidator, UnsavedChangesHandler, TyporaLauncher
@@ -293,19 +293,19 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run tests to confirm they pass
     - _Requirements: 1.1, 1.2, 1.3_
 
-  - [~] 8.4 Refactor command handler (REFACTOR)
+  - [ ] 8.4 Refactor command handler (REFACTOR)
     - Extract workflow orchestration logic, improve error handling
     - Ensure all tests still pass after refactoring
     - _Requirements: 1.1, 1.2, 1.3_
 
-  - [~] 8.5 Write Gherkin feature file for property test: Launch Command
+  - [ ] 8.5 Write Gherkin feature file for property test: Launch Command
     - Create test/property/launchCommand.property.feature
     - **Property 1: Launch Command Passes Correct File Path**
     - **Validates: Requirements 1.1, 1.2**
     - Define scenario for random markdown files and trigger methods
     - _Requirements: 1.1, 1.2_
 
-  - [~] 8.6 Implement property test step definitions for Launch Command
+  - [ ] 8.6 Implement property test step definitions for Launch Command
     - Create test/step-definitions/launchCommand.property.steps.ts
     - Implement Given/When/Then steps using fast-check for random generation
     - Generate random markdown file paths, random trigger methods
@@ -313,24 +313,24 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run 100+ iterations
     - _Requirements: 1.1, 1.2_
 
-- [~] 9. Checkpoint - Ensure all tests pass
+- [ ] 9. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [~] 10. Implement UI components and button provider
-  - [~] 10.1 Write Gherkin feature file for UI components (RED)
+- [ ] 10. Implement UI components and button provider
+  - [ ] 10.1 Write Gherkin feature file for UI components (RED)
     - Create test/features/uiComponents.feature
     - Write scenarios for button visibility with markdown files, non-markdown files
     - Write scenarios for configuration setting interaction
     - Write scenarios for editor change listener
     - _Requirements: 2.1, 2.2, 2.4, 7.4_
 
-  - [~] 10.2 Write step definitions for UI components (RED)
+  - [ ] 10.2 Write step definitions for UI components (RED)
     - Create test/step-definitions/uiComponents.steps.ts
     - Implement Given/When/Then steps for UI scenarios
     - Run tests to confirm they fail
     - _Requirements: 2.1, 2.2, 2.4, 7.4_
 
-  - [~] 10.3 Create EditorButtonProvider interface and TyporaEditorButton implementation (GREEN)
+  - [ ] 10.3 Create EditorButtonProvider interface and TyporaEditorButton implementation (GREEN)
     - Implement updateButtonVisibility() method
     - Check if active editor contains markdown file using FileValidator
     - Check showEditorButton configuration setting
@@ -339,24 +339,24 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run tests to confirm they pass
     - _Requirements: 2.1, 2.2, 2.4, 7.4_
 
-  - [~] 10.4 Configure button in package.json contributions (GREEN)
+  - [ ] 10.4 Configure button in package.json contributions (GREEN)
     - Add command definition with title "Open in Typora" and icon
     - Add editor/title menu contribution with markdown language context
     - Add "when" clause: resourceLangId == markdown && config.typora-markdown-editor.showEditorButton
     - Position button in navigation group
     - _Requirements: 2.1, 2.3, 2.4_
 
-  - [~] 10.5 Refactor UI components (REFACTOR)
+  - [ ] 10.5 Refactor UI components (REFACTOR)
     - Extract visibility logic, improve code organization
     - Ensure all tests still pass after refactoring
     - _Requirements: 2.1, 2.2, 2.4, 7.4_
 
-  - [~] 10.6 Write Gherkin feature files for property tests (RED)
+  - [ ] 10.6 Write Gherkin feature files for property tests (RED)
     - Create test/property/buttonVisibility.property.feature
     - Define scenarios for Properties 3, 4, 12 (button visibility, non-markdown files, setting independence)
     - _Requirements: 2.1, 2.2, 7.4_
 
-  - [~] 10.7 Implement property test step definitions for Button Visibility
+  - [ ] 10.7 Implement property test step definitions for Button Visibility
     - Create test/step-definitions/buttonVisibility.property.steps.ts
     - **Property 3: Button Visibility for Markdown Files**
     - **Validates: Requirements 2.1**
@@ -366,7 +366,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run 100+ iterations
     - _Requirements: 2.1_
 
-  - [~] 10.8 Implement property test step definitions for Non-Markdown Files
+  - [ ] 10.8 Implement property test step definitions for Non-Markdown Files
     - Add to test/step-definitions/buttonVisibility.property.steps.ts
     - **Property 4: Non-Markdown Files Disable Functionality**
     - **Validates: Requirements 2.2, 3.3, 4.4**
@@ -376,7 +376,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run 100+ iterations
     - _Requirements: 2.2, 3.3, 4.4_
 
-  - [~] 10.9 Implement property test step definitions for Button Setting Independence
+  - [ ] 10.9 Implement property test step definitions for Button Setting Independence
     - Add to test/step-definitions/buttonVisibility.property.steps.ts
     - **Property 12: Button Setting Independence**
     - **Validates: Requirements 7.4**
@@ -386,20 +386,20 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run 100+ iterations
     - _Requirements: 7.4_
 
-- [~] 11. Implement keyboard shortcut and command registration
-  - [~] 11.1 Write Gherkin feature file for keyboard shortcut (RED)
+- [ ] 11. Implement keyboard shortcut and command registration
+  - [ ] 11.1 Write Gherkin feature file for keyboard shortcut (RED)
     - Create test/features/keyboardShortcut.feature
     - Write scenarios for shortcut registration, triggering on markdown files
     - Write scenarios for non-markdown file behavior, customization capability
     - _Requirements: 3.1, 3.2, 3.3, 3.4_
 
-  - [~] 11.2 Write step definitions for keyboard shortcut (RED)
+  - [ ] 11.2 Write step definitions for keyboard shortcut (RED)
     - Create test/step-definitions/keyboardShortcut.steps.ts
     - Implement Given/When/Then steps for shortcut scenarios
     - Run tests to confirm they fail
     - _Requirements: 3.1, 3.2, 3.3, 3.4_
 
-  - [~] 11.3 Configure keyboard shortcut in package.json contributions (GREEN)
+  - [ ] 11.3 Configure keyboard shortcut in package.json contributions (GREEN)
     - Add keybinding for typora-markdown-editor.openInTypora command
     - Set default key: Ctrl+Shift+T (Windows/Linux), Cmd+Shift+T (macOS)
     - Add "when" clause: resourceLangId == markdown
@@ -407,26 +407,26 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run tests to confirm they pass
     - _Requirements: 3.1, 3.2, 3.3, 3.4_
 
-- [~] 12. Implement comprehensive error handling
-  - [~] 12.1 Write Gherkin feature file for error handling (RED)
+- [ ] 12. Implement comprehensive error handling
+  - [ ] 12.1 Write Gherkin feature file for error handling (RED)
     - Create test/features/errorHandling.feature
     - Write scenarios for each error type: TyporaNotFound, InvalidFile, LaunchFailed, SaveFailed
     - Write scenarios for error notifications, logging, action buttons
     - _Requirements: 1.3, 3.3_
 
-  - [~] 12.2 Write step definitions for error handling (RED)
+  - [ ] 12.2 Write step definitions for error handling (RED)
     - Create test/step-definitions/errorHandling.steps.ts
     - Implement Given/When/Then steps for error scenarios
     - Run tests to confirm they fail
     - _Requirements: 1.3, 3.3_
 
-  - [~] 12.3 Create error types and ExtensionError interface (GREEN)
+  - [ ] 12.3 Create error types and ExtensionError interface (GREEN)
     - Define ErrorType enum: TyporaNotFound, InvalidFile, LaunchFailed, SaveFailed
     - Create ExtensionError interface with type, message, and details
     - Run tests to confirm they pass
     - _Requirements: 1.3, 3.3_
 
-  - [~] 12.4 Implement error notification system (GREEN)
+  - [ ] 12.4 Implement error notification system (GREEN)
     - Create error notification helper for Typora not found error
     - Create error notification helper for invalid file type error
     - Create error notification helper for file save error
@@ -437,33 +437,33 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run tests to confirm they pass
     - _Requirements: 1.3, 3.3_
 
-  - [~] 12.5 Implement extension output channel for logging (GREEN)
+  - [ ] 12.5 Implement extension output channel for logging (GREEN)
     - Create output channel named "Typora Markdown Editor"
     - Implement logging helper with timestamp, error type, message, stack trace
     - Log all errors with context information (file path, platform, configuration)
     - Run tests to confirm they pass
     - _Requirements: 1.3_
 
-  - [~] 12.6 Refactor error handling (REFACTOR)
+  - [ ] 12.6 Refactor error handling (REFACTOR)
     - Extract common error handling patterns, improve code organization
     - Ensure all tests still pass after refactoring
     - _Requirements: 1.3, 3.3_
 
-- [~] 13. Implement extension activation and lifecycle management
-  - [~] 13.1 Write Gherkin feature file for extension activation (RED)
+- [ ] 13. Implement extension activation and lifecycle management
+  - [ ] 13.1 Write Gherkin feature file for extension activation (RED)
     - Create test/features/extensionActivation.feature
     - Write scenarios for activation on markdown file open, command invocation
     - Write scenarios for command registration, UI registration, configuration loading
     - Write scenarios for deactivation and cleanup
     - _Requirements: All (extension entry point)_
 
-  - [~] 13.2 Write step definitions for extension activation (RED)
+  - [ ] 13.2 Write step definitions for extension activation (RED)
     - Create test/step-definitions/extensionActivation.steps.ts
     - Implement Given/When/Then steps for activation scenarios
     - Run tests to confirm they fail
     - _Requirements: All_
 
-  - [~] 13.3 Create activate() function (GREEN)
+  - [ ] 13.3 Create activate() function (GREEN)
     - Register typora-markdown-editor.openInTypora command
     - Instantiate all components with dependency injection
     - Register editor change listeners for button visibility
@@ -473,22 +473,22 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run tests to confirm they pass
     - _Requirements: All (extension entry point)_
 
-  - [~] 13.4 Create deactivate() function (GREEN)
+  - [ ] 13.4 Create deactivate() function (GREEN)
     - Clean up resources if needed
     - Dispose of any active listeners
     - Run tests to confirm they pass
     - _Requirements: All (extension cleanup)_
 
-  - [~] 13.5 Refactor extension activation (REFACTOR)
+  - [ ] 13.5 Refactor extension activation (REFACTOR)
     - Extract component initialization logic, improve dependency injection
     - Ensure all tests still pass after refactoring
     - _Requirements: All_
 
-- [~] 14. Checkpoint - Ensure all tests pass
+- [ ] 14. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [~] 15. Create extension documentation and packaging
-  - [~] 15.1 Create README.md with usage instructions
+- [ ] 15. Create extension documentation and packaging
+  - [ ] 15.1 Create README.md with usage instructions
     - Document installation steps
     - Document features and functionality
     - Document configuration settings
@@ -497,19 +497,19 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Document platform-specific considerations
     - _Requirements: All (user documentation)_
 
-  - [~] 15.2 Create CHANGELOG.md
+  - [ ] 15.2 Create CHANGELOG.md
     - Document initial release features
     - _Requirements: All_
 
-  - [~] 15.3 Configure extension packaging
+  - [ ] 15.3 Configure extension packaging
     - Set up .vscodeignore to exclude unnecessary files
     - Configure package.json with proper metadata, publisher, repository
     - Add extension icon and banner color
     - Set up vsce (Visual Studio Code Extension) packaging tool
     - _Requirements: All_
 
-- [~] 16. Final integration testing and validation
-  - [~] 16.1 Run end-to-end integration tests
+- [ ] 16. Final integration testing and validation
+  - [ ] 16.1 Run end-to-end integration tests
     - Test complete workflow on Windows platform
     - Test complete workflow on macOS platform
     - Test complete workflow on Linux platform
@@ -520,7 +520,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Test keyboard shortcut and button click triggers
     - _Requirements: All_
 
-  - [~] 16.2 Manual testing checklist
+  - [ ] 16.2 Manual testing checklist
     - Verify button appears on markdown files
     - Verify button hidden on non-markdown files
     - Verify keyboard shortcut works
@@ -531,7 +531,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Test on all supported platforms
     - _Requirements: All_
 
-- [~] 17. Final checkpoint - Ensure all tests pass and extension is ready for release
+- [ ] 17. Final checkpoint - Ensure all tests pass and extension is ready for release
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Notes
