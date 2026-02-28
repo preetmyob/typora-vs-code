@@ -100,7 +100,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Ensure all tests still pass after refactoring
     - _Requirements: 6.1, 6.2, 6.3_
 
-- [ ] 4. Implement configuration management
+- [x] 4. Implement configuration management
   - [x] 4.1 Write Gherkin feature file for configuration (RED)
     - Create test/features/configuration.feature
     - Write scenarios for reading typoraPath and showEditorButton settings
