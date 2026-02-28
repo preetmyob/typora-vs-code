@@ -1,13 +1,31 @@
+# Source files
+src/**
+tsconfig.json
+
+# Test files
+test/**
+.kiro/**
+jest.config.js
+
+# Build artifacts
+**/*.map
+*.vsix
+
+# Development files
+.gitignore
+.git
+.github
+node_modules/**
+
+# Documentation (keep README and CHANGELOG)
+# README.md and CHANGELOG.md are included by default
+
+# IDE files
 .vscode/**
 .vscode-test/**
-src/**
-test/**
-.gitignore
-.yarnrc
-vsc-extension-quickstart.md
-**/tsconfig.json
-**/.eslintrc.json
-**/*.map
-**/*.ts
-node_modules/**
-.kiro/**
+
+# Misc
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
