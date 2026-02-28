@@ -473,7 +473,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run tests to confirm they pass
     - _Requirements: All (extension entry point)_
 
-  - [~] 13.4 Create deactivate() function (GREEN)
+  - [x] 13.4 Create deactivate() function (GREEN)
     - Clean up resources if needed
     - Dispose of any active listeners
     - Run tests to confirm they pass
