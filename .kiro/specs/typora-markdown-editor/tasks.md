@@ -231,7 +231,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Define scenarios for Properties 6, 7, 8, 9 (prompt, save, discard, cancel workflows)
     - _Requirements: 5.1, 5.2, 5.3, 5.4_
 
-  - [~] 7.6 Implement property test step definitions for Unsaved Changes Prompt
+  - [x] 7.6 Implement property test step definitions for Unsaved Changes Prompt
     - Create test/step-definitions/unsavedChanges.property.steps.ts
     - **Property 6: Unsaved Changes Prompt**
     - **Validates: Requirements 5.1**
