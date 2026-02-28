@@ -152,7 +152,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Write scenarios for error cases: Typora not found, invalid paths
     - _Requirements: 1.1, 1.2, 1.4, 6.4, 7.3_
 
-  - [ ] 6.2 Write step definitions for Typora launcher (RED)
+  - [x] 6.2 Write step definitions for Typora launcher (RED)
     - Create test/step-definitions/typoraLauncher.steps.ts
     - Implement Given/When/Then steps for launcher scenarios
     - Mock child_process.spawn for process testing
