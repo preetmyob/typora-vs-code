@@ -156,7 +156,7 @@ export class OpenInTyporaCommand implements CommandHandler {
    */
   private async handleInvalidFileError(): Promise<void> {
     const message = 'This command only works with markdown files. Please open a markdown file and try again.';
-    await this.showInformationMessage(message);
+    await vscode.window.showInformationMessage(message);
     
     this.logError(
       ErrorType.InvalidFile,
@@ -171,7 +171,7 @@ export class OpenInTyporaCommand implements CommandHandler {
    */
   private async handleSaveFailedError(filePath: string): Promise<void> {
     const message = 'Failed to save the file. Cannot open in Typora.';
-    await this.showErrorMessage(message);
+    await vscode.window.showErrorMessage(message);
     
     this.logError(
       ErrorType.SaveFailed,
@@ -186,22 +186,12 @@ export class OpenInTyporaCommand implements CommandHandler {
    */
   private async handleLaunchError(error: string | undefined, filePath: string): Promise<void> {
     const message = error || 'Failed to launch Typora. Please check that Typora is installed correctly.';
-    
-    // Determine error type based on error message
     const errorType = this.determineErrorType(error);
     
     // Show error with action button to open settings
-    const action = await vscode.window.showErrorMessage(message, 'Open Settings');
-    if (action === 'Open Settings') {
-      await vscode.commands.executeCommand('workbench.action.openSettings', '@ext:typora-markdown-editor');
-    }
+    await this.showErrorWithSettingsAction(message);
     
-    this.logError(
-      errorType,
-      message,
-      filePath,
-      error
-    );
+    this.logError(errorType, message, filePath, error);
   }
 
   /**
@@ -210,7 +200,7 @@ export class OpenInTyporaCommand implements CommandHandler {
    */
   private async handleUnexpectedError(error: any): Promise<void> {
     const message = 'An unexpected error occurred while opening in Typora.';
-    await this.showErrorMessage(message);
+    await vscode.window.showErrorMessage(message);
     
     this.logError(
       ErrorType.LaunchFailed,
@@ -219,6 +209,17 @@ export class OpenInTyporaCommand implements CommandHandler {
       error.message,
       error.stack
     );
+  }
+
+  /**
+   * Show error message with action button to open settings
+   * @param message The error message to display
+   */
+  private async showErrorWithSettingsAction(message: string): Promise<void> {
+    const action = await vscode.window.showErrorMessage(message, 'Open Settings');
+    if (action === 'Open Settings') {
+      await vscode.commands.executeCommand('workbench.action.openSettings', '@ext:typora-markdown-editor');
+    }
   }
 
   /**
@@ -237,22 +238,6 @@ export class OpenInTyporaCommand implements CommandHandler {
     }
     
     return ErrorType.LaunchFailed;
-  }
-
-  /**
-   * Show an information message to the user
-   * @param message The message to display
-   */
-  private async showInformationMessage(message: string): Promise<void> {
-    await vscode.window.showInformationMessage(message);
-  }
-
-  /**
-   * Show an error message to the user
-   * @param message The message to display
-   */
-  private async showErrorMessage(message: string): Promise<void> {
-    await vscode.window.showErrorMessage(message);
   }
 
   /**
@@ -297,20 +282,22 @@ export class OpenInTyporaCommand implements CommandHandler {
     const timestamp = this.getTimestamp();
     const platform = this.getPlatformName();
     
-    let logEntry = `[${timestamp}] ${errorType}\n`;
-    logEntry += `Message: ${message}\n`;
-    logEntry += `File: ${filePath}\n`;
-    logEntry += `Platform: ${platform}`;
+    const logParts = [
+      `[${timestamp}] ${errorType}`,
+      `Message: ${message}`,
+      `File: ${filePath}`,
+      `Platform: ${platform}`
+    ];
     
     if (details) {
-      logEntry += `\nDetails: ${details}`;
+      logParts.push(`Details: ${details}`);
     }
     
     if (stack) {
-      logEntry += `\nStack: ${stack}`;
+      logParts.push(`Stack: ${stack}`);
     }
     
-    return logEntry;
+    return logParts.join('\n');
   }
 
   /**
