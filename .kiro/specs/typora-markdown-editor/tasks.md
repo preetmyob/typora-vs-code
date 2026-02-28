@@ -450,7 +450,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - _Requirements: 1.3, 3.3_
 
 - [~] 13. Implement extension activation and lifecycle management
-  - [-] 13.1 Write Gherkin feature file for extension activation (RED)
+  - [x] 13.1 Write Gherkin feature file for extension activation (RED)
     - Create test/features/extensionActivation.feature
     - Write scenarios for activation on markdown file open, command invocation
     - Write scenarios for command registration, UI registration, configuration loading
