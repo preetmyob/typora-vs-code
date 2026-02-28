@@ -6,7 +6,7 @@ import * as vscode from 'vscode';
 const feature = loadFeature(path.join(__dirname, '../features/uiComponents.feature'));
 
 // Import the EditorButtonProvider and dependencies (will be implemented in GREEN phase)
-import { EditorButtonProvider } from '../../src/editorButtonProvider';
+import { EditorButtonProvider, TyporaEditorButton } from '../../src/editorButtonProvider';
 import { FileValidator } from '../../src/fileValidator';
 import { ConfigurationManager } from '../../src/configurationManager';
 
@@ -106,7 +106,7 @@ defineFeature(feature, (test) => {
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('a markdown file "document.md" is open in the editor', () => {
@@ -144,13 +144,13 @@ defineFeature(feature, (test) => {
     });
   });
 
-  test('Display button when markdown file with .markdown extension is active', ({ given, when, then }) => {
+  test('Display button when markdown file with .markdown extension is active', ({ given, when, then, and }) => {
     given('the Typora extension is activated', () => {
       // Extension activation is assumed
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('a markdown file "readme.markdown" is open in the editor', () => {
@@ -180,13 +180,13 @@ defineFeature(feature, (test) => {
     });
   });
 
-  test('Display button when file has markdown language mode', ({ given, when, then }) => {
+  test('Display button when file has markdown language mode', ({ given, when, then, and }) => {
     given('the Typora extension is activated', () => {
       // Extension activation is assumed
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('a file "notes.txt" with markdown language mode is open in the editor', () => {
@@ -216,13 +216,13 @@ defineFeature(feature, (test) => {
     });
   });
 
-  test('Hide button when non-markdown file is active', ({ given, when, then }) => {
+  test('Hide button when non-markdown file is active', ({ given, when, then, and }) => {
     given('the Typora extension is activated', () => {
       // Extension activation is assumed
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('a non-markdown file "script.js" is open in the editor', () => {
@@ -251,13 +251,13 @@ defineFeature(feature, (test) => {
     });
   });
 
-  test('Hide button when text file without markdown mode is active', ({ given, when, then }) => {
+  test('Hide button when text file without markdown mode is active', ({ given, when, then, and }) => {
     given('the Typora extension is activated', () => {
       // Extension activation is assumed
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('a text file "data.txt" is open in the editor', () => {
@@ -286,13 +286,13 @@ defineFeature(feature, (test) => {
     });
   });
 
-  test('Hide button when no editor is active', ({ given, when, then }) => {
+  test('Hide button when no editor is active', ({ given, when, then, and }) => {
     given('the Typora extension is activated', () => {
       // Extension activation is assumed
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('no file is open in the editor', () => {
@@ -316,7 +316,7 @@ defineFeature(feature, (test) => {
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('a markdown file "notes.md" is open in the editor', () => {
@@ -369,7 +369,7 @@ defineFeature(feature, (test) => {
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('a non-markdown file "styles.css" is open in the editor', () => {
@@ -422,7 +422,7 @@ defineFeature(feature, (test) => {
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('a markdown file "test.md" is open in the editor', () => {
@@ -462,7 +462,7 @@ defineFeature(feature, (test) => {
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('a markdown file "test.md" is open in the editor', () => {
@@ -502,7 +502,7 @@ defineFeature(feature, (test) => {
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('a markdown file "document.md" is open in the editor', () => {
@@ -548,7 +548,7 @@ defineFeature(feature, (test) => {
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('a markdown file "document.md" is open in the editor', () => {
@@ -594,7 +594,7 @@ defineFeature(feature, (test) => {
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('a markdown file "test.md" is open in the editor', () => {
@@ -641,12 +641,20 @@ defineFeature(feature, (test) => {
   });
 
   test('Register editor change listener on activation', ({ given, when, then, and }) => {
+    given('the Typora extension is activated', () => {
+      // Extension activation is assumed
+    });
+
+    and('the editor button provider is initialized', () => {
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
+    });
+
     given('the Typora extension is being activated', () => {
       // Extension activation is in progress
     });
 
     when('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     then('an editor change listener should be registered', () => {
@@ -669,7 +677,7 @@ defineFeature(feature, (test) => {
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('the editor change listener is registered', () => {
@@ -711,12 +719,20 @@ defineFeature(feature, (test) => {
   });
 
   test('Register configuration change listener on activation', ({ given, when, then, and }) => {
+    given('the Typora extension is activated', () => {
+      // Extension activation is assumed
+    });
+
+    and('the editor button provider is initialized', () => {
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
+    });
+
     given('the Typora extension is being activated', () => {
       // Extension activation is in progress
     });
 
     when('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     then('a configuration change listener should be registered', () => {
@@ -739,7 +755,7 @@ defineFeature(feature, (test) => {
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('the configuration change listener is registered', () => {
@@ -786,7 +802,7 @@ defineFeature(feature, (test) => {
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('a markdown file "notes.md" is open in the editor', () => {
@@ -833,7 +849,7 @@ defineFeature(feature, (test) => {
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('a non-markdown file "data.json" is open in the editor', () => {
@@ -877,7 +893,7 @@ defineFeature(feature, (test) => {
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('a markdown file "readme.md" is open in the editor', () => {
@@ -920,8 +936,12 @@ defineFeature(feature, (test) => {
       // Extension activation is assumed
     });
 
-    and('the editor button provider is initialized with a FileValidator', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+    and('the editor button provider is initialized', () => {
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
+    });
+
+    given('the editor button provider is initialized with a FileValidator', () => {
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     and('a file is open in the editor', () => {
@@ -958,8 +978,12 @@ defineFeature(feature, (test) => {
       // Extension activation is assumed
     });
 
-    and('the editor button provider is initialized with a ConfigurationManager', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+    and('the editor button provider is initialized', () => {
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
+    });
+
+    given('the editor button provider is initialized with a ConfigurationManager', () => {
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     and('a markdown file is open in the editor', () => {
@@ -992,6 +1016,14 @@ defineFeature(feature, (test) => {
   });
 
   test('Button displays correct icon and title', ({ given, then, and }) => {
+    given('the Typora extension is activated', () => {
+      // Extension activation is assumed
+    });
+
+    and('the editor button provider is initialized', () => {
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
+    });
+
     given('the "Open in Typora" button is configured in package.json', () => {
       // This is a configuration test, not runtime behavior
     });
@@ -1013,6 +1045,14 @@ defineFeature(feature, (test) => {
   });
 
   test('Button positioned in editor title menu navigation group', ({ given, then, and }) => {
+    given('the Typora extension is activated', () => {
+      // Extension activation is assumed
+    });
+
+    and('the editor button provider is initialized', () => {
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
+    });
+
     given('the "Open in Typora" button is configured in package.json', () => {
       // This is a configuration test, not runtime behavior
     });
@@ -1039,7 +1079,7 @@ defineFeature(feature, (test) => {
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('the "Open in Typora" button is visible in the editor toolbar', () => {
@@ -1086,7 +1126,7 @@ defineFeature(feature, (test) => {
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('multiple editor tabs are open', () => {
@@ -1143,13 +1183,13 @@ defineFeature(feature, (test) => {
     });
   });
 
-  test('Button visible for untitled markdown documents', ({ given, when, then }) => {
+  test('Button visible for untitled markdown documents', ({ given, when, then, and }) => {
     given('the Typora extension is activated', () => {
       // Extension activation is assumed
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('an untitled document with markdown language mode is open', () => {
@@ -1178,13 +1218,13 @@ defineFeature(feature, (test) => {
     });
   });
 
-  test('Button visibility reflects active editor in split view', ({ given, when, then }) => {
+  test('Button visibility reflects active editor in split view', ({ given, when, then, and }) => {
     given('the Typora extension is activated', () => {
       // Extension activation is assumed
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     given('the editor is in split view mode', () => {
@@ -1243,12 +1283,20 @@ defineFeature(feature, (test) => {
   });
 
   test('Button provider initialized with correct dependencies', ({ given, when, then, and }) => {
+    given('the Typora extension is activated', () => {
+      // Extension activation is assumed
+    });
+
+    and('the editor button provider is initialized', () => {
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
+    });
+
     given('the Typora extension is being activated', () => {
       // Extension activation is in progress
     });
 
     when('the editor button provider is created', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     then('it should be initialized with a FileValidator instance', () => {
@@ -1272,7 +1320,11 @@ defineFeature(feature, (test) => {
     });
 
     and('the editor button provider is initialized', () => {
-      editorButtonProvider = new EditorButtonProvider(mockFileValidator, mockConfigManager);
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
+    });
+
+    given('the editor button provider is initialized', () => {
+      editorButtonProvider = new TyporaEditorButton(mockFileValidator, mockConfigManager);
     });
 
     and('listeners are registered for editor changes and configuration changes', () => {

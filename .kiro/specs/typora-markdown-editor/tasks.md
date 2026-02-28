@@ -330,7 +330,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run tests to confirm they fail
     - _Requirements: 2.1, 2.2, 2.4, 7.4_
 
-  - [~] 10.3 Create EditorButtonProvider interface and TyporaEditorButton implementation (GREEN)
+  - [x] 10.3 Create EditorButtonProvider interface and TyporaEditorButton implementation (GREEN)
     - Implement updateButtonVisibility() method
     - Check if active editor contains markdown file using FileValidator
     - Check showEditorButton configuration setting
