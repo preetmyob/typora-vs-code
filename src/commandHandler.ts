@@ -1,4 +1,5 @@
 import * as vscode from 'vscode';
+import { TextDocument } from 'vscode';
 import { FileValidator } from './fileValidator';
 import { IUnsavedChangesHandler, SaveAction } from './unsavedChangesHandler';
 import { TyporaLauncher } from './typoraLauncher';
@@ -64,7 +65,7 @@ export class OpenInTyporaCommand implements CommandHandler {
   /**
    * Execute the open-in-Typora command
    * 
-   * Workflow:
+   * Orchestrates the complete workflow:
    * 1. Validate file is markdown
    * 2. Handle unsaved changes
    * 3. Launch Typora
@@ -73,40 +74,20 @@ export class OpenInTyporaCommand implements CommandHandler {
    */
   async executeOpenInTypora(): Promise<CommandResult | void> {
     try {
-      // Step 1: Validate file is markdown
-      const document = this.fileValidator.getActiveMarkdownFile();
+      // Step 1: Validate and get the markdown document
+      const document = await this.validateAndGetDocument();
       if (!document) {
-        await this.handleInvalidFileError();
         return;
       }
 
-      // Step 2: Handle unsaved changes
-      const saveAction = await this.unsavedChangesHandler.handleUnsavedChanges(document);
-      
-      // If user cancelled, abort the operation
-      if (saveAction === SaveAction.Cancel) {
-        // Operation aborted by user - no error message needed
+      // Step 2: Process unsaved changes workflow
+      const shouldContinue = await this.processUnsavedChanges(document);
+      if (!shouldContinue) {
         return;
       }
 
-      // If user chose to save, save the document
-      if (saveAction === SaveAction.Save && document.isDirty) {
-        const saveSuccess = await document.save();
-        if (!saveSuccess) {
-          await this.handleSaveFailedError(document.fileName);
-          return;
-        }
-      }
-
-      // Step 3: Launch Typora
-      const launchResult = await this.typoraLauncher.launch(document.fileName);
-      
-      if (!launchResult.success) {
-        await this.handleLaunchError(launchResult.error, document.fileName);
-        return launchResult;
-      }
-
-      return launchResult;
+      // Step 3: Launch Typora with the document
+      return await this.launchTyporaWithDocument(document);
 
     } catch (error: any) {
       // Handle unexpected errors
@@ -115,12 +96,67 @@ export class OpenInTyporaCommand implements CommandHandler {
   }
 
   /**
+   * Validate that the active file is a markdown document
+   * @returns The markdown document or undefined if validation fails
+   */
+  private async validateAndGetDocument(): Promise<TextDocument | undefined> {
+    const document = this.fileValidator.getActiveMarkdownFile();
+    if (!document) {
+      await this.handleInvalidFileError();
+      return undefined;
+    }
+    return document;
+  }
+
+  /**
+   * Process unsaved changes workflow
+   * Prompts user if needed and saves the document if requested
+   * @param document The document to process
+   * @returns true if workflow should continue, false if user cancelled
+   */
+  private async processUnsavedChanges(document: TextDocument): Promise<boolean> {
+    const saveAction = await this.unsavedChangesHandler.handleUnsavedChanges(document);
+    
+    // If user cancelled, abort the operation
+    if (saveAction === SaveAction.Cancel) {
+      return false;
+    }
+
+    // If user chose to save, save the document
+    if (saveAction === SaveAction.Save && document.isDirty) {
+      const saveSuccess = await document.save();
+      if (!saveSuccess) {
+        await this.handleSaveFailedError(document.fileName);
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  /**
+   * Launch Typora with the specified document
+   * @param document The document to open in Typora
+   * @returns The launch result
+   */
+  private async launchTyporaWithDocument(document: TextDocument): Promise<CommandResult | void> {
+    const launchResult = await this.typoraLauncher.launch(document.fileName);
+    
+    if (!launchResult.success) {
+      await this.handleLaunchError(launchResult.error, document.fileName);
+      return launchResult;
+    }
+
+    return launchResult;
+  }
+
+  /**
    * Handle invalid file type error
    * Shows information message and logs error
    */
   private async handleInvalidFileError(): Promise<void> {
     const message = 'This command only works with markdown files. Please open a markdown file and try again.';
-    await vscode.window.showInformationMessage(message);
+    await this.showInformationMessage(message);
     
     this.logError(
       ErrorType.InvalidFile,
@@ -135,7 +171,7 @@ export class OpenInTyporaCommand implements CommandHandler {
    */
   private async handleSaveFailedError(filePath: string): Promise<void> {
     const message = 'Failed to save the file. Cannot open in Typora.';
-    await vscode.window.showErrorMessage(message);
+    await this.showErrorMessage(message);
     
     this.logError(
       ErrorType.SaveFailed,
@@ -150,12 +186,10 @@ export class OpenInTyporaCommand implements CommandHandler {
    */
   private async handleLaunchError(error: string | undefined, filePath: string): Promise<void> {
     const message = error || 'Failed to launch Typora. Please check that Typora is installed correctly.';
-    await vscode.window.showErrorMessage(message);
+    await this.showErrorMessage(message);
     
     // Determine error type based on error message
-    const errorType = error?.toLowerCase().includes('not found') 
-      ? ErrorType.TyporaNotFound 
-      : ErrorType.LaunchFailed;
+    const errorType = this.determineErrorType(error);
     
     this.logError(
       errorType,
@@ -171,7 +205,7 @@ export class OpenInTyporaCommand implements CommandHandler {
    */
   private async handleUnexpectedError(error: any): Promise<void> {
     const message = 'An unexpected error occurred while opening in Typora.';
-    await vscode.window.showErrorMessage(message);
+    await this.showErrorMessage(message);
     
     this.logError(
       ErrorType.LaunchFailed,
@@ -180,6 +214,40 @@ export class OpenInTyporaCommand implements CommandHandler {
       error.message,
       error.stack
     );
+  }
+
+  /**
+   * Determine the error type based on the error message
+   * @param error The error message
+   * @returns The appropriate error type
+   */
+  private determineErrorType(error: string | undefined): ErrorType {
+    if (!error) {
+      return ErrorType.LaunchFailed;
+    }
+    
+    const lowerError = error.toLowerCase();
+    if (lowerError.includes('not found')) {
+      return ErrorType.TyporaNotFound;
+    }
+    
+    return ErrorType.LaunchFailed;
+  }
+
+  /**
+   * Show an information message to the user
+   * @param message The message to display
+   */
+  private async showInformationMessage(message: string): Promise<void> {
+    await vscode.window.showInformationMessage(message);
+  }
+
+  /**
+   * Show an error message to the user
+   * @param message The message to display
+   */
+  private async showErrorMessage(message: string): Promise<void> {
+    await vscode.window.showErrorMessage(message);
   }
 
   /**
@@ -200,38 +268,65 @@ export class OpenInTyporaCommand implements CommandHandler {
     details?: string,
     stack?: string
   ): void {
-    const timestamp = new Date().toLocaleTimeString();
-    const platform = this.getPlatformName();
-    
-    this.outputChannel.appendLine(`[${timestamp}] ${errorType}`);
-    this.outputChannel.appendLine(`Message: ${message}`);
-    this.outputChannel.appendLine(`File: ${filePath}`);
-    this.outputChannel.appendLine(`Platform: ${platform}`);
-    
-    if (details) {
-      this.outputChannel.appendLine(`Details: ${details}`);
-    }
-    
-    if (stack) {
-      this.outputChannel.appendLine(`Stack: ${stack}`);
-    }
-    
+    const logEntry = this.formatLogEntry(errorType, message, filePath, details, stack);
+    this.outputChannel.appendLine(logEntry);
     this.outputChannel.appendLine(''); // Empty line for readability
   }
 
   /**
+   * Format a log entry with all relevant information
+   * @param errorType The type of error
+   * @param message The error message
+   * @param filePath The file path where the error occurred
+   * @param details Optional error details
+   * @param stack Optional stack trace
+   * @returns Formatted log entry
+   */
+  private formatLogEntry(
+    errorType: ErrorType,
+    message: string,
+    filePath: string,
+    details?: string,
+    stack?: string
+  ): string {
+    const timestamp = this.getTimestamp();
+    const platform = this.getPlatformName();
+    
+    let logEntry = `[${timestamp}] ${errorType}\n`;
+    logEntry += `Message: ${message}\n`;
+    logEntry += `File: ${filePath}\n`;
+    logEntry += `Platform: ${platform}`;
+    
+    if (details) {
+      logEntry += `\nDetails: ${details}`;
+    }
+    
+    if (stack) {
+      logEntry += `\nStack: ${stack}`;
+    }
+    
+    return logEntry;
+  }
+
+  /**
+   * Get the current timestamp for logging
+   * @returns Formatted timestamp string
+   */
+  private getTimestamp(): string {
+    return new Date().toLocaleTimeString();
+  }
+
+  /**
    * Get the platform name for logging
+   * @returns Human-readable platform name
    */
   private getPlatformName(): string {
-    switch (process.platform) {
-      case 'win32':
-        return 'Windows';
-      case 'darwin':
-        return 'macOS';
-      case 'linux':
-        return 'Linux';
-      default:
-        return process.platform;
-    }
+    const platformMap: Record<string, string> = {
+      'win32': 'Windows',
+      'darwin': 'macOS',
+      'linux': 'Linux'
+    };
+    
+    return platformMap[process.platform] || process.platform;
   }
 }
