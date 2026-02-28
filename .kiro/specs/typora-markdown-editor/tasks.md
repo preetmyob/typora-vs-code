@@ -272,7 +272,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - _Requirements: 5.4_
 
 - [~] 8. Implement command handler and orchestration
-  - [~] 8.1 Write Gherkin feature file for command handler (RED)
+  - [x] 8.1 Write Gherkin feature file for command handler (RED)
     - Create test/features/commandHandling.feature
     - Write scenarios for successful execution, error handling, workflow integration
     - Write scenarios for error logging
