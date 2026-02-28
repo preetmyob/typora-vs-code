@@ -1,27 +1,31 @@
+// Mock child_process.spawn before imports
+jest.mock('child_process');
+
+// Mock platformHandlers
+jest.mock('../../src/platformHandlers');
+
 import { defineFeature, loadFeature } from 'jest-cucumber';
 import * as path from 'path';
 import { TextDocument, Uri } from 'vscode';
+import { spawn } from 'child_process';
+import * as platformHandlers from '../../src/platformHandlers';
+
+// Get mocked functions
+const mockSpawn = spawn as jest.MockedFunction<typeof spawn>;
+const mockGetPlatformHandler = platformHandlers.getPlatformHandler as jest.MockedFunction<typeof platformHandlers.getPlatformHandler>;
 
 const feature = loadFeature(path.join(__dirname, '../features/typoraLaunch.feature'));
 
-// Mock child_process.spawn
-const mockSpawn = jest.fn();
-jest.mock('child_process', () => ({
-  spawn: mockSpawn
-}));
-
-// Import the TyporaLauncher (which doesn't exist yet - this will cause tests to fail)
-let TyporaLauncher: any;
-try {
-  TyporaLauncher = require('../../src/typoraLauncher').TyporaLauncher;
-} catch (e) {
-  // Module doesn't exist yet - tests will fail as expected in RED phase
-  TyporaLauncher = undefined;
-}
+// Import the TyporaLauncher and dependencies
+import { PlatformAwareTyporaLauncher } from '../../src/typoraLauncher';
+import { PlatformDetector } from '../../src/platformDetector';
+import { ConfigurationManager } from '../../src/configurationManager';
 
 defineFeature(feature, (test) => {
   let mockDocument: Partial<TextDocument>;
-  let typoraLauncher: any;
+  let typoraLauncher: PlatformAwareTyporaLauncher;
+  let mockPlatformDetector: jest.Mocked<PlatformDetector>;
+  let mockConfigManager: jest.Mocked<ConfigurationManager>;
   let launchResult: any;
   let errorMessage: string | undefined;
   let infoMessage: string | undefined;
@@ -43,13 +47,39 @@ defineFeature(feature, (test) => {
     customPathExists = true;
     processFailure = false;
 
-    // Reset mock
+    // Reset mocks
     mockSpawn.mockReset();
+    mockGetPlatformHandler.mockReset();
     
-    // Create launcher instance if class exists
-    if (TyporaLauncher) {
-      typoraLauncher = new TyporaLauncher();
-    }
+    // Create mocked dependencies
+    mockPlatformDetector = {
+      getCurrentPlatform: jest.fn(),
+      getDefaultTyporaPath: jest.fn()
+    } as any;
+    
+    mockConfigManager = {
+      getConfiguration: jest.fn(),
+      onConfigurationChanged: jest.fn()
+    } as any;
+    
+    // Default mock for platform handler that calls spawn
+    const mockPlatformHandler = {
+      findTyporaExecutable: jest.fn().mockResolvedValue('/usr/bin/typora'),
+      launchTypora: jest.fn().mockImplementation((execPath: string, filePath: string) => {
+        mockSpawn(execPath, [filePath]);
+        return Promise.resolve();
+      })
+    };
+    mockGetPlatformHandler.mockReturnValue(mockPlatformHandler);
+    
+    // Default spawn mock
+    mockSpawn.mockReturnValue({
+      on: jest.fn(),
+      unref: jest.fn()
+    } as any);
+    
+    // Create launcher instance with mocked dependencies
+    typoraLauncher = new PlatformAwareTyporaLauncher(mockPlatformDetector, mockConfigManager);
   });
 
   test('Launch Typora via editor button click', ({ given, when, then, and }) => {
@@ -69,18 +99,23 @@ defineFeature(feature, (test) => {
 
     and('Typora is installed on the system', () => {
       typoraInstalled = true;
-      mockSpawn.mockReturnValue({
-        on: jest.fn()
+      // Mock configuration to return no custom path
+      mockConfigManager.getConfiguration.mockReturnValue({
+        typoraPath: undefined,
+        showEditorButton: true
       });
+      // Mock platform detector
+      mockPlatformDetector.getCurrentPlatform.mockReturnValue(require('../../src/platformDetector').Platform.Linux);
+      // Mock spawn to succeed
+      mockSpawn.mockReturnValue({
+        on: jest.fn(),
+        unref: jest.fn()
+      } as any);
     });
 
     when('the user clicks the "Open in Typora" editor button', async () => {
       // This should call the TyporaLauncher.launch() method
-      if (typoraLauncher && typoraLauncher.launch) {
-        launchResult = await typoraLauncher.launch(mockDocument.fileName);
-      } else {
-        throw new Error('TyporaLauncher not implemented');
-      }
+      launchResult = await typoraLauncher.launch(mockDocument.fileName!);
     });
 
     then('Typora should be launched with the file path as an argument', () => {
@@ -110,18 +145,23 @@ defineFeature(feature, (test) => {
 
     and('Typora is installed on the system', () => {
       typoraInstalled = true;
-      mockSpawn.mockReturnValue({
-        on: jest.fn()
+      // Mock configuration to return no custom path
+      mockConfigManager.getConfiguration.mockReturnValue({
+        typoraPath: undefined,
+        showEditorButton: true
       });
+      // Mock platform detector
+      mockPlatformDetector.getCurrentPlatform.mockReturnValue(require('../../src/platformDetector').Platform.Linux);
+      // Mock spawn to succeed
+      mockSpawn.mockReturnValue({
+        on: jest.fn(),
+        unref: jest.fn()
+      } as any);
     });
 
     when('the user invokes the keyboard shortcut', async () => {
       // This should call the same command as the button
-      if (typoraLauncher && typoraLauncher.launch) {
-        launchResult = await typoraLauncher.launch(mockDocument.fileName);
-      } else {
-        throw new Error('TyporaLauncher not implemented');
-      }
+      launchResult = await typoraLauncher.launch(mockDocument.fileName!);
     });
 
     then('Typora should be launched with the file path as an argument', () => {
@@ -148,18 +188,23 @@ defineFeature(feature, (test) => {
 
     and('Typora is installed on the system', () => {
       typoraInstalled = true;
-      mockSpawn.mockReturnValue({
-        on: jest.fn()
+      // Mock configuration to return no custom path
+      mockConfigManager.getConfiguration.mockReturnValue({
+        typoraPath: undefined,
+        showEditorButton: true
       });
+      // Mock platform detector
+      mockPlatformDetector.getCurrentPlatform.mockReturnValue(require('../../src/platformDetector').Platform.Linux);
+      // Mock spawn to succeed
+      mockSpawn.mockReturnValue({
+        on: jest.fn(),
+        unref: jest.fn()
+      } as any);
     });
 
     when('the user triggers the open-in-Typora command', async () => {
       // The launcher should convert relative path to absolute
-      if (typoraLauncher && typoraLauncher.launch) {
-        launchResult = await typoraLauncher.launch(mockDocument.uri!.path);
-      } else {
-        throw new Error('TyporaLauncher not implemented');
-      }
+      launchResult = await typoraLauncher.launch(mockDocument.uri!.path);
     });
 
     then('Typora should be launched with the absolute file path', () => {
@@ -192,7 +237,7 @@ defineFeature(feature, (test) => {
       typoraInstalled = true;
       mockSpawn.mockReturnValue({
         on: jest.fn()
-      });
+      } as any);
     });
 
     when('the user triggers the open-in-Typora command', async () => {
@@ -227,7 +272,7 @@ defineFeature(feature, (test) => {
       typoraInstalled = true;
       mockSpawn.mockReturnValue({
         on: jest.fn()
-      });
+      } as any);
     });
 
     when('the user triggers the open-in-Typora command', async () => {
@@ -346,7 +391,20 @@ defineFeature(feature, (test) => {
 
     and('Typora is not installed on the system', () => {
       typoraInstalled = false;
-      // Mock that Typora cannot be found
+      // Mock configuration to return no custom path
+      mockConfigManager.getConfiguration.mockReturnValue({
+        typoraPath: undefined,
+        showEditorButton: true
+      });
+      // Mock platform detector
+      mockPlatformDetector.getCurrentPlatform.mockReturnValue(require('../../src/platformDetector').Platform.Linux);
+      // Mock platform handler to return undefined (Typora not found)
+      const mockPlatformHandler = {
+        findTyporaExecutable: jest.fn().mockResolvedValue(undefined),
+        launchTypora: jest.fn().mockResolvedValue(undefined)
+      };
+      mockGetPlatformHandler.mockReturnValue(mockPlatformHandler);
+      // Don't mock spawn - it shouldn't be called
     });
 
     and('no custom Typora path is configured', () => {
@@ -354,15 +412,9 @@ defineFeature(feature, (test) => {
     });
 
     when('the user triggers the open-in-Typora command', async () => {
-      if (typoraLauncher && typoraLauncher.launch) {
-        try {
-          launchResult = await typoraLauncher.launch(mockDocument.fileName);
-        } catch (error: any) {
-          launchResult = { success: false, error: error.message };
-          errorMessage = error.message;
-        }
-      } else {
-        throw new Error('TyporaLauncher not implemented');
+      launchResult = await typoraLauncher.launch(mockDocument.fileName!);
+      if (!launchResult.success) {
+        errorMessage = launchResult.error;
       }
     });
 
@@ -494,7 +546,7 @@ defineFeature(feature, (test) => {
     when('the user triggers the open-in-Typora command', async () => {
       try {
         // Simulate the launcher attempting to spawn the process
-        mockSpawn();
+        mockSpawn("test", []);
         launchResult = { success: false };
       } catch (error) {
         launchResult = { 
