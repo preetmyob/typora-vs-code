@@ -261,7 +261,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run 100+ iterations
     - _Requirements: 5.3_
 
-  - [~] 7.9 Implement property test step definitions for Cancel Aborts Launch
+  - [x] 7.9 Implement property test step definitions for Cancel Aborts Launch
     - Add to test/step-definitions/unsavedChanges.property.steps.ts
     - **Property 9: Cancel Aborts Launch**
     - **Validates: Requirements 5.4**
