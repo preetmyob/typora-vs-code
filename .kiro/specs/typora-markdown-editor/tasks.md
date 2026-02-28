@@ -179,7 +179,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Define scenarios for random path generation and verification
     - _Requirements: 1.4, 6.4_
 
-  - [ ] 6.6 Implement property test step definitions for Absolute Path Conversion
+  - [x] 6.6 Implement property test step definitions for Absolute Path Conversion
     - Create test/step-definitions/pathConversion.property.steps.ts
     - **Property 2: Absolute Path Conversion**
     - **Validates: Requirements 1.4**
@@ -189,7 +189,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run 100+ iterations
     - _Requirements: 1.4_
 
-  - [ ] 6.7 Implement property test step definitions for Custom Path Fallback
+  - [x] 6.7 Implement property test step definitions for Custom Path Fallback
     - Create test/step-definitions/customPathFallback.property.steps.ts
     - **Property 10: Custom Path Fallback**
     - **Validates: Requirements 6.4**
@@ -200,7 +200,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - _Requirements: 6.4_
 
 - [ ] 7. Implement unsaved changes handling
-  - [ ] 7.1 Write Gherkin feature file for unsaved changes (RED)
+  - [x] 7.1 Write Gherkin feature file for unsaved changes (RED)
     - Create test/features/unsavedChanges.feature
     - Write scenarios for prompt display, save action, discard action, cancel action
     - Write scenarios for save failure handling
