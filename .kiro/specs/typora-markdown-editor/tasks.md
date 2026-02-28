@@ -278,7 +278,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Write scenarios for error logging
     - _Requirements: 1.1, 1.2, 1.3_
 
-  - [~] 8.2 Write step definitions for command handler (RED)
+  - [x] 8.2 Write step definitions for command handler (RED)
     - Create test/step-definitions/commandHandler.steps.ts
     - Implement Given/When/Then steps for command handler scenarios
     - Run tests to confirm they fail
