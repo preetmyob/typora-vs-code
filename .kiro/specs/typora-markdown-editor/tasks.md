@@ -284,7 +284,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run tests to confirm they fail
     - _Requirements: 1.1, 1.2, 1.3_
 
-  - [~] 8.3 Create CommandHandler interface and OpenInTyporaCommand implementation (GREEN)
+  - [x] 8.3 Create CommandHandler interface and OpenInTyporaCommand implementation (GREEN)
     - Implement executeOpenInTypora() method
     - Orchestrate workflow: validate file → handle unsaved changes → launch Typora
     - Inject dependencies: FileValidator, UnsavedChangesHandler, TyporaLauncher

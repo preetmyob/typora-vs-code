@@ -5,9 +5,9 @@ import { TextDocument, Uri } from 'vscode';
 const feature = loadFeature(path.join(__dirname, '../features/commandHandling.feature'));
 
 // Import the CommandHandler and dependencies (will be implemented in GREEN phase)
-import { CommandHandler } from '../../src/commandHandler';
+import { CommandHandler, OpenInTyporaCommand } from '../../src/commandHandler';
 import { FileValidator } from '../../src/fileValidator';
-import { UnsavedChangesHandler, SaveAction } from '../../src/unsavedChangesHandler';
+import { IUnsavedChangesHandler, SaveAction } from '../../src/unsavedChangesHandler';
 import { TyporaLauncher } from '../../src/typoraLauncher';
 
 // Mock vscode.window for notifications
@@ -36,7 +36,7 @@ defineFeature(feature, (test) => {
   let mockDocument: MockDocument;
   let commandHandler: CommandHandler;
   let mockFileValidator: jest.Mocked<FileValidator>;
-  let mockUnsavedChangesHandler: jest.Mocked<UnsavedChangesHandler>;
+  let mockUnsavedChangesHandler: jest.Mocked<IUnsavedChangesHandler>;
   let mockTyporaLauncher: jest.Mocked<TyporaLauncher>;
   let operationResult: any;
   let errorMessage: string | undefined;
@@ -102,7 +102,7 @@ defineFeature(feature, (test) => {
     } as any;
 
     // Create command handler instance with mocked dependencies
-    commandHandler = new CommandHandler(
+    commandHandler = new OpenInTyporaCommand(
       mockFileValidator,
       mockUnsavedChangesHandler,
       mockTyporaLauncher
@@ -397,6 +397,14 @@ defineFeature(feature, (test) => {
   });
 
   test('Handle invalid file type error', ({ given, when, then, and }) => {
+    given('the Typora extension is activated', () => {
+      // Extension activation is assumed
+    });
+
+    and('Typora is installed on the system', () => {
+      typoraInstalled = true;
+    });
+
     given('a non-markdown file "script.js" is open in the editor', () => {
       mockDocument = {
         fileName: '/workspace/script.js',
@@ -441,6 +449,14 @@ defineFeature(feature, (test) => {
   });
 
   test('Handle no active editor error', ({ given, when, then, and }) => {
+    given('the Typora extension is activated', () => {
+      // Extension activation is assumed
+    });
+
+    and('Typora is installed on the system', () => {
+      typoraInstalled = true;
+    });
+
     given('no file is open in the editor', () => {
       mockFileValidator.getActiveMarkdownFile.mockReturnValue(undefined);
     });
@@ -481,7 +497,12 @@ defineFeature(feature, (test) => {
       // Extension activation is assumed
     });
 
-    and('a markdown file "test.md" is open in the editor', () => {
+    and('Typora is installed on the system', () => {
+      // This will be overridden by the next step
+      typoraInstalled = true;
+    });
+
+    given('a markdown file "test.md" is open in the editor', () => {
       mockDocument = {
         fileName: '/workspace/test.md',
         languageId: 'markdown',
@@ -627,7 +648,11 @@ defineFeature(feature, (test) => {
       // Extension activation is assumed
     });
 
-    and('a markdown file "test.md" is open in the editor', () => {
+    and('Typora is installed on the system', () => {
+      typoraInstalled = true;
+    });
+
+    given('a markdown file "test.md" is open in the editor', () => {
       mockDocument = {
         fileName: '/workspace/test.md',
         languageId: 'markdown',
@@ -698,7 +723,12 @@ defineFeature(feature, (test) => {
       // Extension activation is assumed
     });
 
-    and('a markdown file "test.md" is open in the editor', () => {
+    and('Typora is installed on the system', () => {
+      // This will be overridden by the next step
+      typoraInstalled = true;
+    });
+
+    given('a markdown file "test.md" is open in the editor', () => {
       mockDocument = {
         fileName: '/workspace/test.md',
         languageId: 'markdown',
@@ -754,7 +784,11 @@ defineFeature(feature, (test) => {
       // Extension activation is assumed
     });
 
-    and('a markdown file "test.md" is open in the editor', () => {
+    and('Typora is installed on the system', () => {
+      typoraInstalled = true;
+    });
+
+    given('a markdown file "test.md" is open in the editor', () => {
       mockDocument = {
         fileName: '/workspace/test.md',
         languageId: 'markdown',
@@ -813,7 +847,11 @@ defineFeature(feature, (test) => {
       // Extension activation is assumed
     });
 
-    and('a markdown file "sequence.md" is open in the editor', () => {
+    and('Typora is installed on the system', () => {
+      typoraInstalled = true;
+    });
+
+    given('a markdown file "sequence.md" is open in the editor', () => {
       mockDocument = {
         fileName: '/workspace/sequence.md',
         languageId: 'markdown',
@@ -864,6 +902,14 @@ defineFeature(feature, (test) => {
   });
 
   test('Terminate workflow early when file validation fails', ({ given, when, then, and }) => {
+    given('the Typora extension is activated', () => {
+      // Extension activation is assumed
+    });
+
+    and('Typora is installed on the system', () => {
+      typoraInstalled = true;
+    });
+
     given('a non-markdown file "data.json" is open in the editor', () => {
       mockDocument = {
         fileName: '/workspace/data.json',
@@ -899,6 +945,14 @@ defineFeature(feature, (test) => {
   });
 
   test('Terminate workflow early when user cancels unsaved changes prompt', ({ given, when, then, and }) => {
+    given('the Typora extension is activated', () => {
+      // Extension activation is assumed
+    });
+
+    and('Typora is installed on the system', () => {
+      typoraInstalled = true;
+    });
+
     given('a markdown file "cancel.md" is open in the editor', () => {
       mockDocument = {
         fileName: '/workspace/cancel.md',
@@ -942,7 +996,12 @@ defineFeature(feature, (test) => {
       // Extension activation is assumed
     });
 
-    and('a markdown file "identical.md" is open in the editor', () => {
+    and('Typora is installed on the system', () => {
+      typoraInstalled = true;
+      mockTyporaLauncher.launch.mockResolvedValue({ success: true });
+    });
+
+    given('a markdown file "identical.md" is open in the editor', () => {
       mockDocument = {
         fileName: '/workspace/identical.md',
         languageId: 'markdown',
@@ -997,6 +1056,14 @@ defineFeature(feature, (test) => {
   });
 
   test('Command handler uses injected dependencies correctly', ({ given, when, then, and }) => {
+    given('the Typora extension is activated', () => {
+      // Extension activation is assumed
+    });
+
+    and('Typora is installed on the system', () => {
+      typoraInstalled = true;
+    });
+
     given('the command handler is initialized with dependencies', () => {
       // Command handler is already initialized in beforeEach
       expect(commandHandler).toBeDefined();
