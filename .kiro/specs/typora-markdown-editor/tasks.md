@@ -134,7 +134,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Define scenario for generating random custom paths
     - _Requirements: 7.3_
 
-  - [ ] 4.6 Implement property test step definitions for Custom Path Override
+  - [x] 4.6 Implement property test step definitions for Custom Path Override
     - Create test/step-definitions/configuration.property.steps.ts
     - Implement Given/When/Then steps using fast-check for random generation
     - Generate random custom paths in configuration
