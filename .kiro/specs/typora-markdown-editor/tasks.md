@@ -520,7 +520,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Test keyboard shortcut and button click triggers
     - _Requirements: All_
 
-  - [~] 16.2 Manual testing checklist
+  - [x] 16.2 Manual testing checklist
     - Verify button appears on markdown files
     - Verify button hidden on non-markdown files
     - Verify keyboard shortcut works
