@@ -127,7 +127,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Ensure all tests still pass after refactoring
     - _Requirements: 7.1, 7.2, 7.3, 7.4_
 
-  - [ ] 4.5 Write Gherkin feature file for property test: Custom Path Override
+  - [x] 4.5 Write Gherkin feature file for property test: Custom Path Override
     - Create test/property/configuration.property.feature
     - **Property 11: Custom Path Override**
     - **Validates: Requirements 7.3**
