@@ -298,7 +298,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Ensure all tests still pass after refactoring
     - _Requirements: 1.1, 1.2, 1.3_
 
-  - [~] 8.5 Write Gherkin feature file for property test: Launch Command
+  - [x] 8.5 Write Gherkin feature file for property test: Launch Command
     - Create test/property/launchCommand.property.feature
     - **Property 1: Launch Command Passes Correct File Path**
     - **Validates: Requirements 1.1, 1.2**
