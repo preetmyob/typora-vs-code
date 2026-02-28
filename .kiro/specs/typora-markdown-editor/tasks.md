@@ -317,7 +317,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
   - Ensure all tests pass, ask the user if questions arise.
 
 - [~] 10. Implement UI components and button provider
-  - [~] 10.1 Write Gherkin feature file for UI components (RED)
+  - [x] 10.1 Write Gherkin feature file for UI components (RED)
     - Create test/features/uiComponents.feature
     - Write scenarios for button visibility with markdown files, non-markdown files
     - Write scenarios for configuration setting interaction
