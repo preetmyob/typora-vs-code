@@ -488,7 +488,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
   - Ensure all tests pass, ask the user if questions arise.
 
 - [~] 15. Create extension documentation and packaging
-  - [~] 15.1 Create README.md with usage instructions
+  - [x] 15.1 Create README.md with usage instructions
     - Document installation steps
     - Document features and functionality
     - Document configuration settings
