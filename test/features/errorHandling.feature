@@ -251,5 +251,3 @@ Feature: Error Handling and User Notifications
     And the save error should be logged
     And Typora should not be launched
     And the Typora not found error should not be triggered
-
-</content>
