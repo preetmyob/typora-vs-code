@@ -366,7 +366,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run 100+ iterations
     - _Requirements: 2.1_
 
-  - [~] 10.8 Implement property test step definitions for Non-Markdown Files
+  - [x] 10.8 Implement property test step definitions for Non-Markdown Files
     - Add to test/step-definitions/buttonVisibility.property.steps.ts
     - **Property 4: Non-Markdown Files Disable Functionality**
     - **Validates: Requirements 2.2, 3.3, 4.4**
