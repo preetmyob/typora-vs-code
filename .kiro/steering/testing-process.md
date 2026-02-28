@@ -71,11 +71,36 @@ inclusion: auto
 - Review coverage reports regularly
 
 ## Testing Tools
-[List your testing frameworks and tools]
-- Unit testing: [e.g., Jest, Vitest, pytest]
-- E2E testing: [e.g., Playwright, Cypress]
-- Property-based testing: [e.g., fast-check, Hypothesis]
-- Mocking: [e.g., MSW, unittest.mock]
+
+### VS Code Extension Testing Stack
+- **Unit Testing**: Jest with jest-cucumber (BDD/Gherkin syntax)
+- **Property-Based Testing**: fast-check (100+ iterations per property)
+- **Integration Testing**: @vscode/test-cli + @vscode/test-electron
+- **UI Automation** (optional): vscode-extension-tester (Selenium WebDriver)
+- **Mocking**: Jest mocks for VS Code API
+
+### Integration Testing Architecture
+VS Code extensions require special testing infrastructure to avoid corrupting the development environment:
+
+**@vscode/test-cli + @vscode/test-electron**:
+- Automatically downloads isolated VS Code instance to `.vscode-test/`
+- Runs tests in Extension Development Host (separate process)
+- Zero risk to main VS Code installation
+- Supports CI/CD pipelines
+- Configuration via `.vscode-test.js`
+
+**vscode-extension-tester** (for UI testing):
+- Full UI automation using Selenium WebDriver
+- Tests actual user interactions (clicks, menus, typing)
+- Downloads isolated VS Code instance
+- Tests real UI behavior, not just API calls
+
+### Safe Testing Practices
+1. **Never test in production VS Code**: Always use Extension Development Host
+2. **Use isolated profiles**: Create test profiles for manual testing
+3. **Automated tests only**: Use `@vscode/test-cli` for repeatable, safe tests
+4. **CI/CD integration**: Run tests automatically on every commit
+5. **Fresh environment**: Tests run in clean VS Code instance each time
 
 ## When to Write Tests
 - Write tests for new features (TDD encouraged)
