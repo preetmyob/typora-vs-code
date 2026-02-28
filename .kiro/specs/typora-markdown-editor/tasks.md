@@ -351,7 +351,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Ensure all tests still pass after refactoring
     - _Requirements: 2.1, 2.2, 2.4, 7.4_
 
-  - [~] 10.6 Write Gherkin feature files for property tests (RED)
+  - [x] 10.6 Write Gherkin feature files for property tests (RED)
     - Create test/property/buttonVisibility.property.feature
     - Define scenarios for Properties 3, 4, 12 (button visibility, non-markdown files, setting independence)
     - _Requirements: 2.1, 2.2, 7.4_
