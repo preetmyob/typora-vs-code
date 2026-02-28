@@ -420,7 +420,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run tests to confirm they fail
     - _Requirements: 1.3, 3.3_
 
-  - [~] 12.3 Create error types and ExtensionError interface (GREEN)
+  - [-] 12.3 Create error types and ExtensionError interface (GREEN)
     - Define ErrorType enum: TyporaNotFound, InvalidFile, LaunchFailed, SaveFailed
     - Create ExtensionError interface with type, message, and details
     - Run tests to confirm they pass
