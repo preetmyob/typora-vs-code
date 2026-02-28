@@ -251,7 +251,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run 100+ iterations
     - _Requirements: 5.2_
 
-  - [~] 7.8 Implement property test step definitions for Discard Then Launch Workflow
+  - [x] 7.8 Implement property test step definitions for Discard Then Launch Workflow
     - Add to test/step-definitions/unsavedChanges.property.steps.ts
     - **Property 8: Discard Then Launch Workflow**
     - **Validates: Requirements 5.3**
