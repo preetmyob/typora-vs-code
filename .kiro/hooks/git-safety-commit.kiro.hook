@@ -1,5 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "name": "Git Post Task Commit",
   "description": "Initializes git if needed and commits changes after completing a task",
   "version": "1",
