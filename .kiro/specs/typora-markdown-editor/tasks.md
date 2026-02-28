@@ -387,7 +387,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - _Requirements: 7.4_
 
 - [~] 11. Implement keyboard shortcut and command registration
-  - [~] 11.1 Write Gherkin feature file for keyboard shortcut (RED)
+  - [x] 11.1 Write Gherkin feature file for keyboard shortcut (RED)
     - Create test/features/keyboardShortcut.feature
     - Write scenarios for shortcut registration, triggering on markdown files
     - Write scenarios for non-markdown file behavior, customization capability
