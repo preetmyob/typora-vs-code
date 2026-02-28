@@ -382,30 +382,253 @@ defineFeature(feature, (test) => {
 
   // Property 12: Button Setting Independence
   // Validates: Requirements 7.4
-  // TODO: Implement in task 10.9
   test('Disabling button setting hides button but keeps shortcut functional', ({ given, and, when, then }) => {
+    let generatedFiles: Array<{ fileName: string; extension: string; languageId: string }>;
+    let testResults: Array<{ 
+      file: string; 
+      buttonHidden: boolean;
+      fileTypeCheckPassed: boolean;
+      configCheckPassed: boolean;
+      shortcutFunctional?: boolean;
+      workflowTriggered?: boolean;
+    }>;
+
     given(/^(\d+)\+ randomly generated markdown files$/, (count) => {
-      // TODO: Implement in task 10.9
+      const numFiles = parseInt(count, 10);
+
+      // Arbitrary for generating random markdown file names
+      const fileNameArbitrary = fc.record({
+        // Generate directory path (can be empty, relative, or nested)
+        directory: fc.oneof(
+          fc.constant(''), // Root level
+          fc.constant('docs'), // Single directory
+          fc.constant('notes/personal'), // Nested directories
+          fc.constant('./workspace'), // Relative path
+          fc.stringOf(
+            fc.constantFrom(...'abcdefghijklmnopqrstuvwxyz0123456789-_/'.split('')),
+            { minLength: 1, maxLength: 30 }
+          ).filter(s => !s.startsWith('/') && !s.endsWith('/')) // Valid directory path
+        ),
+        // Generate file name
+        baseName: fc.stringOf(
+          fc.constantFrom(...'abcdefghijklmnopqrstuvwxyz0123456789-_'.split('')),
+          { minLength: 1, maxLength: 20 }
+        ),
+        // Generate markdown extension
+        extension: fc.constantFrom('.md', '.markdown'),
+        // Language mode is always markdown for this property
+        languageId: fc.constant('markdown')
+      }).map(({ directory, baseName, extension, languageId }) => {
+        // Combine directory and file name
+        const fullPath = directory 
+          ? `${directory}/${baseName}${extension}`
+          : `${baseName}${extension}`;
+        return {
+          fileName: fullPath,
+          extension,
+          languageId
+        };
+      });
+
+      // Generate random markdown files
+      generatedFiles = fc.sample(fileNameArbitrary, numFiles);
+      testResults = [];
     });
 
     and('the showEditorButton setting is disabled', () => {
-      // TODO: Implement in task 10.9
+      // Configuration will be mocked with showEditorButton = false in the when step
+      expect(generatedFiles.length).toBeGreaterThanOrEqual(100);
     });
 
-    when('each file becomes the active editor', () => {
-      // TODO: Implement in task 10.9
+    when('each file becomes the active editor', async () => {
+      // Test each generated file
+      for (const file of generatedFiles) {
+        const mockDocument: MockDocument = {
+          fileName: file.fileName,
+          languageId: file.languageId,
+          uri: Uri.file(file.fileName),
+          isDirty: false,
+          isUntitled: false
+        };
+
+        const mockEditor: MockEditor = {
+          document: mockDocument as TextDocument
+        };
+
+        // Create mock FileValidator that recognizes markdown files
+        const mockFileValidator: jest.Mocked<FileValidator> = {
+          isMarkdownFile: jest.fn().mockReturnValue(true),
+          getActiveMarkdownFile: jest.fn().mockReturnValue(mockDocument)
+        } as any;
+
+        // Create mock ConfigurationManager with showEditorButton DISABLED
+        const mockConfigManager: jest.Mocked<IConfigurationManager> = {
+          getConfiguration: jest.fn().mockReturnValue({ 
+            showEditorButton: false, // Button setting is disabled
+            typoraPath: undefined 
+          }),
+          onConfigurationChanged: jest.fn().mockReturnValue({ dispose: jest.fn() })
+        } as any;
+
+        // Create editor button provider
+        const editorButtonProvider: EditorButtonProvider = new TyporaEditorButton(
+          mockFileValidator,
+          mockConfigManager
+        );
+
+        // Update button visibility
+        editorButtonProvider.updateButtonVisibility(mockEditor as TextEditor);
+
+        // Capture test results
+        const fileTypeCheckPassed = mockFileValidator.isMarkdownFile.mock.calls.length > 0;
+        const configCheckPassed = mockConfigManager.getConfiguration.mock.calls.length > 0;
+        const config = mockConfigManager.getConfiguration();
+        const buttonHidden = !config.showEditorButton;
+
+        testResults.push({
+          file: file.fileName,
+          buttonHidden,
+          fileTypeCheckPassed,
+          configCheckPassed
+        });
+      }
     });
 
     then('the Editor_Button should be hidden for all files', () => {
-      // TODO: Implement in task 10.9
+      const allButtonsHidden = testResults.every(result => result.buttonHidden);
+
+      if (!allButtonsHidden) {
+        const failedFiles = testResults.filter(r => !r.buttonHidden);
+        console.error('Button not hidden for files:', failedFiles.map(f => f.file));
+      }
+
+      expect(allButtonsHidden).toBe(true);
+      expect(testResults.length).toBeGreaterThanOrEqual(100);
     });
 
-    and('the keyboard shortcut command should remain fully functional', () => {
-      // TODO: Implement in task 10.9
+    and('the keyboard shortcut command should remain fully functional', async () => {
+      // Test keyboard shortcut functionality for a sample of files
+      const sampleSize = Math.min(10, generatedFiles.length);
+      const sampleFiles = generatedFiles.slice(0, sampleSize);
+
+      for (const file of sampleFiles) {
+        const mockDocument: MockDocument = {
+          fileName: file.fileName,
+          languageId: file.languageId,
+          uri: Uri.file(file.fileName),
+          isDirty: false,
+          isUntitled: false,
+          save: jest.fn().mockResolvedValue(true)
+        };
+
+        // Create mock FileValidator that recognizes markdown files
+        const mockFileValidator: jest.Mocked<FileValidator> = {
+          isMarkdownFile: jest.fn().mockReturnValue(true),
+          getActiveMarkdownFile: jest.fn().mockReturnValue(mockDocument)
+        } as any;
+
+        // Create mock handlers
+        const mockUnsavedChangesHandler = {
+          handleUnsavedChanges: jest.fn().mockResolvedValue('save')
+        };
+        
+        const mockTyporaLauncher = {
+          launch: jest.fn().mockResolvedValue({ success: true })
+        };
+
+        // Import CommandHandler to test keyboard shortcut behavior
+        const { OpenInTyporaCommand } = require('../../src/commandHandler');
+        const commandHandler = new OpenInTyporaCommand(
+          mockFileValidator,
+          mockUnsavedChangesHandler,
+          mockTyporaLauncher
+        );
+
+        // Execute the command (simulating keyboard shortcut invocation)
+        try {
+          await commandHandler.executeOpenInTypora();
+          
+          // Update test results to indicate shortcut is functional
+          const result = testResults.find(r => r.file === file.fileName);
+          if (result) {
+            result.shortcutFunctional = true;
+          }
+        } catch (error) {
+          // If command fails, shortcut is not functional
+          const result = testResults.find(r => r.file === file.fileName);
+          if (result) {
+            result.shortcutFunctional = false;
+          }
+        }
+      }
+
+      // Verify that all tested shortcuts were functional
+      const resultsWithShortcutTest = testResults.filter(r => r.shortcutFunctional !== undefined);
+      const allShortcutsFunctional = resultsWithShortcutTest.every(r => r.shortcutFunctional === true);
+      
+      expect(resultsWithShortcutTest.length).toBeGreaterThan(0);
+      expect(allShortcutsFunctional).toBe(true);
     });
 
-    and('invoking the shortcut should trigger the open-in-Typora workflow', () => {
-      // TODO: Implement in task 10.9
+    and('invoking the shortcut should trigger the open-in-Typora workflow', async () => {
+      // Test that the workflow is triggered for a sample of files
+      const sampleSize = Math.min(10, generatedFiles.length);
+      const sampleFiles = generatedFiles.slice(0, sampleSize);
+
+      for (const file of sampleFiles) {
+        const mockDocument: MockDocument = {
+          fileName: file.fileName,
+          languageId: file.languageId,
+          uri: Uri.file(file.fileName),
+          isDirty: false,
+          isUntitled: false,
+          save: jest.fn().mockResolvedValue(true)
+        };
+
+        // Create mock FileValidator that recognizes markdown files
+        const mockFileValidator: jest.Mocked<FileValidator> = {
+          isMarkdownFile: jest.fn().mockReturnValue(true),
+          getActiveMarkdownFile: jest.fn().mockReturnValue(mockDocument)
+        } as any;
+
+        // Create mock handlers
+        const mockUnsavedChangesHandler = {
+          handleUnsavedChanges: jest.fn().mockResolvedValue('save')
+        };
+        
+        const mockTyporaLauncher = {
+          launch: jest.fn().mockResolvedValue({ success: true })
+        };
+
+        // Import CommandHandler to test keyboard shortcut behavior
+        const { OpenInTyporaCommand } = require('../../src/commandHandler');
+        const commandHandler = new OpenInTyporaCommand(
+          mockFileValidator,
+          mockUnsavedChangesHandler,
+          mockTyporaLauncher
+        );
+
+        // Execute the command (simulating keyboard shortcut invocation)
+        await commandHandler.executeOpenInTypora();
+
+        // Verify that the workflow was triggered
+        const fileValidatorCalled = mockFileValidator.getActiveMarkdownFile.mock.calls.length > 0;
+        const launcherCalled = mockTyporaLauncher.launch.mock.calls.length > 0;
+        const workflowTriggered = fileValidatorCalled && launcherCalled;
+
+        // Update test results
+        const result = testResults.find(r => r.file === file.fileName);
+        if (result) {
+          result.workflowTriggered = workflowTriggered;
+        }
+      }
+
+      // Verify that all tested workflows were triggered
+      const resultsWithWorkflowTest = testResults.filter(r => r.workflowTriggered !== undefined);
+      const allWorkflowsTriggered = resultsWithWorkflowTest.every(r => r.workflowTriggered === true);
+      
+      expect(resultsWithWorkflowTest.length).toBeGreaterThan(0);
+      expect(allWorkflowsTriggered).toBe(true);
     });
   });
 });

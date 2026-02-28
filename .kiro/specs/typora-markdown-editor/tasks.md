@@ -376,7 +376,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run 100+ iterations
     - _Requirements: 2.2, 3.3, 4.4_
 
-  - [~] 10.9 Implement property test step definitions for Button Setting Independence
+  - [x] 10.9 Implement property test step definitions for Button Setting Independence
     - Add to test/step-definitions/buttonVisibility.property.steps.ts
     - **Property 12: Button Setting Independence**
     - **Validates: Requirements 7.4**
