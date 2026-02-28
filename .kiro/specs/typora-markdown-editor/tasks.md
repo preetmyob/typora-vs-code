@@ -399,7 +399,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Run tests to confirm they fail
     - _Requirements: 3.1, 3.2, 3.3, 3.4_
 
-  - [~] 11.3 Configure keyboard shortcut in package.json contributions (GREEN)
+  - [x] 11.3 Configure keyboard shortcut in package.json contributions (GREEN)
     - Add keybinding for typora-markdown-editor.openInTypora command
     - Set default key: Ctrl+Shift+T (Windows/Linux), Cmd+Shift+T (macOS)
     - Add "when" clause: resourceLangId == markdown
