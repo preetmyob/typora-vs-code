@@ -457,7 +457,7 @@ All tests MUST be written using Behavior-Driven Development (BDD) with Gherkin s
     - Write scenarios for deactivation and cleanup
     - _Requirements: All (extension entry point)_
 
-  - [~] 13.2 Write step definitions for extension activation (RED)
+  - [x] 13.2 Write step definitions for extension activation (RED)
     - Create test/step-definitions/extensionActivation.steps.ts
     - Implement Given/When/Then steps for activation scenarios
     - Run tests to confirm they fail
