@@ -1,6 +1,0 @@
-This is a plain text file.
-
-It is used for negative testing to verify that the extension
-does not activate or show UI elements for non-markdown files.
-
-This file should not trigger the Typora Markdown Editor extension.
