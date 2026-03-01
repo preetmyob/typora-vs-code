@@ -24,6 +24,27 @@ const OUTPUT_CHANNEL_NAME = 'Typora Markdown Editor';
 let outputChannel: vscode.OutputChannel;
 
 /**
+ * Extension API interface
+ * This is the public API exposed by the extension
+ */
+export interface TyporaMarkdownEditorAPI {
+  /**
+   * Extension version
+   */
+  version: string;
+  
+  /**
+   * Extension name
+   */
+  name: string;
+  
+  /**
+   * Check if the extension is ready
+   */
+  isReady: boolean;
+}
+
+/**
  * Activates the Typora Markdown Editor extension
  * 
  * This function is called when the extension is activated by VS Code.
@@ -40,8 +61,9 @@ let outputChannel: vscode.OutputChannel;
  * 6. Adds all disposables to context.subscriptions for cleanup
  * 
  * @param context The extension context provided by VS Code
+ * @returns The extension API
  */
-export function activate(context: vscode.ExtensionContext) {
+export function activate(context: vscode.ExtensionContext): TyporaMarkdownEditorAPI {
   try {
     // Log activation start
     logActivationStart();
@@ -82,9 +104,23 @@ export function activate(context: vscode.ExtensionContext) {
     // Log activation completion
     logActivationComplete();
 
+    // Return the extension API
+    return {
+      version: '0.1.0',
+      name: EXTENSION_NAME,
+      isReady: true
+    };
+
   } catch (error: any) {
     // Handle activation errors gracefully
     handleActivationError(error);
+    
+    // Return a minimal API even on error
+    return {
+      version: '0.1.0',
+      name: EXTENSION_NAME,
+      isReady: false
+    };
   }
 }
 
