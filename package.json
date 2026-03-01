@@ -53,14 +53,6 @@
         }
       ]
     },
-    "keybindings": [
-      {
-        "command": "typora-markdown-editor.openInTypora",
-        "key": "ctrl+shift+t",
-        "mac": "cmd+shift+t",
-        "when": "editorLangId == markdown"
-      }
-    ],
     "configuration": {
       "title": "Typora Markdown Editor",
       "properties": {
