@@ -1,0 +1,2 @@
+# This file ensures the step-definitions directory is tracked by git
+# Step definition files (.steps.ts) will be added here

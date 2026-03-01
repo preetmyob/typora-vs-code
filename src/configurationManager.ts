@@ -80,6 +80,14 @@ export class ConfigurationManager implements IConfigurationManager {
   private static readonly DEFAULT_SHOW_EDITOR_BUTTON = true;
   
   /**
+   * Get the configuration section name
+   * Useful for external code that needs to reference the configuration section
+   */
+  static getConfigurationSection(): string {
+    return ConfigurationManager.CONFIGURATION_SECTION;
+  }
+  
+  /**
    * Retrieves the current extension configuration from VS Code workspace settings
    * 
    * This method safely reads configuration values and provides sensible defaults
@@ -90,7 +98,7 @@ export class ConfigurationManager implements IConfigurationManager {
    */
   getConfiguration(): ExtensionConfiguration {
     try {
-      const config = vscode.workspace.getConfiguration(ConfigurationManager.CONFIGURATION_SECTION);
+      const config = this.getWorkspaceConfiguration();
       
       // Read typoraPath - undefined if not set
       const typoraPath = this.readTyporaPath(config);
@@ -111,6 +119,15 @@ export class ConfigurationManager implements IConfigurationManager {
   }
   
   /**
+   * Get the VS Code workspace configuration for this extension
+   * @returns Workspace configuration object
+   * @private
+   */
+  private getWorkspaceConfiguration(): vscode.WorkspaceConfiguration {
+    return vscode.workspace.getConfiguration(ConfigurationManager.CONFIGURATION_SECTION);
+  }
+  
+  /**
    * Registers a listener for configuration changes
    * 
    * The callback will be invoked whenever any setting in the extension's configuration
@@ -127,7 +144,7 @@ export class ConfigurationManager implements IConfigurationManager {
     
     return vscode.workspace.onDidChangeConfiguration((event) => {
       // Only trigger callback if our extension's configuration changed
-      if (event.affectsConfiguration(ConfigurationManager.CONFIGURATION_SECTION)) {
+      if (this.affectsExtensionConfiguration(event)) {
         try {
           callback();
         } catch (error) {
@@ -137,6 +154,16 @@ export class ConfigurationManager implements IConfigurationManager {
         }
       }
     });
+  }
+  
+  /**
+   * Check if a configuration change event affects this extension's configuration
+   * @param event Configuration change event
+   * @returns True if the event affects this extension's configuration
+   * @private
+   */
+  private affectsExtensionConfiguration(event: vscode.ConfigurationChangeEvent): boolean {
+    return event.affectsConfiguration(ConfigurationManager.CONFIGURATION_SECTION);
   }
   
   /**

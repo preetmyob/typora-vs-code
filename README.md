@@ -126,6 +126,35 @@ See [CHANGELOG.md](CHANGELOG.md) for detailed release notes.
 
 Found a bug or have a feature request? Please open an issue on our [GitHub repository](https://github.com/typora-vscode/typora-markdown-editor).
 
+## Development
+
+### Running Tests
+
+Unit tests (Jest):
+```bash
+npm test
+```
+
+Integration tests (runs in an isolated VS Code instance via Electron):
+```bash
+npm run test:integration
+```
+
+This compiles TypeScript first, then launches a sandboxed VS Code instance with the extension loaded. Tests use Gherkin-style BDD features with `jest-cucumber` and property-based testing via `fast-check`.
+
+### Debugging Integration Tests
+
+Use the "Integration Tests" launch configuration in VS Code's Run and Debug panel. It compiles TypeScript automatically before launching.
+
+### CI
+
+```bash
+npm run test:integration:ci          # macOS / Windows
+npm run test:integration:ci:linux    # Linux (uses xvfb-run)
+```
+
+The `.vscode-test/` directory caches the downloaded VS Code binary between runs.
+
 ## License
 
 MIT
