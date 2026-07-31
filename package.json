@@ -2,7 +2,7 @@
   "name": "typora-markdown-editor",
   "displayName": "Typora Markdown Editor",
   "description": "Open markdown files in Typora editor directly from VS Code",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "publisher": "typora-vscode",
   "engines": {
     "vscode": "^1.75.0"
