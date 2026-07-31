@@ -22,11 +22,8 @@ schema: spec-driven
 # Per-operation guidance (optional)
 # Add advisory guidance for how apply and archive work should be conducted.
 # This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+operations:
+  apply:
+    guidance:
+      - After completing each task, run `npm test` and fix any test failures before marking the task complete.
+      - If a task introduces new functionality, add or update tests to cover it before proceeding.

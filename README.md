@@ -1,3 +1,5 @@
+![Typora Markdown Editor](design-artefacts/banner.png)
+
 # Typora Markdown Editor for VS Code
 
 Open markdown files in [Typora](https://typora.io/) directly from Visual Studio Code with a single click or keyboard shortcut.
