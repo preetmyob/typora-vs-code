@@ -1,0 +1,38 @@
+<svg viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#262B33"/>
+      <stop offset="1" stop-color="#15171B"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF6EA"/>
+      <stop offset="1" stop-color="#EDE2CC"/>
+    </linearGradient>
+    <linearGradient id="arrow" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#C97A2E"/>
+      <stop offset="1" stop-color="#F0A94E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- badge -->
+  <rect width="128" height="128" rx="26" fill="url(#bg)"/>
+
+  <!-- page, slightly rotated for motion -->
+  <g transform="translate(64 68) rotate(-6) translate(-40 -46)">
+    <path d="M8 4 H56 L72 20 V88 A6 6 0 0 1 66 94 H8 A6 6 0 0 1 2 88 V10 A6 6 0 0 1 8 4 Z"
+          fill="url(#paper)" stroke="#D8CBA9" stroke-width="1.5"/>
+    <path d="M56 4 V16 A4 4 0 0 0 60 20 H72 Z" fill="#E4D6B4"/>
+    <!-- markdown text lines -->
+    <rect x="14" y="40" width="34" height="5" rx="2.5" fill="#B9AE94"/>
+    <rect x="14" y="52" width="44" height="5" rx="2.5" fill="#B9AE94"/>
+    <rect x="14" y="64" width="26" height="5" rx="2.5" fill="#B9AE94"/>
+  </g>
+
+  <!-- launch arrow rising from the page toward a small T badge in the corner -->
+  <path d="M64 64 L77 51" stroke="url(#arrow)" stroke-width="9" stroke-linecap="round"/>
+  <polygon points="82,44 78.5,56 69.5,47.5" fill="url(#arrow)"/>
+
+  <!-- T badge: an original nod to Typora, not their logo -->
+  <circle cx="97" cy="33" r="18" fill="#EDE2CC" stroke="#171A20" stroke-width="2.5"/>
+  <text x="97" y="41" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-weight="700" fill="#3A342A">T</text>
+</svg>

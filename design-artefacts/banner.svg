@@ -1,0 +1,65 @@
+<svg viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgb" x1="0" y1="0" x2="1200" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#262B33"/>
+      <stop offset="1" stop-color="#14161A"/>
+    </linearGradient>
+    <linearGradient id="paperb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBF6EA"/>
+      <stop offset="1" stop-color="#EDE2CC"/>
+    </linearGradient>
+    <linearGradient id="arrowb" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#C97A2E"/>
+      <stop offset="1" stop-color="#F0A94E"/>
+    </linearGradient>
+    <linearGradient id="vscodeb" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3D8BD4"/>
+      <stop offset="1" stop-color="#1F5FA8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="400" fill="url(#bgb)"/>
+
+  <!-- faint dotted rule for texture, subtle -->
+  <line x1="0" y1="200" x2="1200" y2="200" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1" stroke-dasharray="2 10"/>
+
+  <!-- left: VS Code badge -->
+  <g transform="translate(150 200)">
+    <rect x="-70" y="-70" width="140" height="140" rx="28" fill="url(#vscodeb)"/>
+    <path d="M-30 -40 L20 -10 L-30 20 M-30 -40 L-40 -32 L2 -10 L-40 12 L-30 20"
+          fill="none" stroke="#FFFFFF" stroke-width="0" />
+    <!-- simple angle-bracket / code chevrons to suggest editor, original mark -->
+    <path d="M-24 -26 L-42 0 L-24 26" stroke="#F4FAFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M8 -26 L26 0 L8 26" stroke="#F4FAFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <rect x="-10" y="-30" width="6" height="60" rx="3" fill="#F4FAFF" transform="rotate(14)"/>
+  </g>
+
+  <!-- middle: page with arrow, matching icon language -->
+  <g transform="translate(600 210) scale(1.15)">
+    <g transform="translate(-16 -30) rotate(-6)">
+      <path d="M8 4 H56 L72 20 V88 A6 6 0 0 1 66 94 H8 A6 6 0 0 1 2 88 V10 A6 6 0 0 1 8 4 Z"
+            fill="url(#paperb)" stroke="#D8CBA9" stroke-width="1.5"/>
+      <path d="M56 4 V16 A4 4 0 0 0 60 20 H72 Z" fill="#E4D6B4"/>
+      <rect x="14" y="40" width="34" height="5" rx="2.5" fill="#B9AE94"/>
+      <rect x="14" y="52" width="44" height="5" rx="2.5" fill="#B9AE94"/>
+      <rect x="14" y="64" width="26" height="5" rx="2.5" fill="#B9AE94"/>
+    </g>
+    <path d="M56 -20 L108 -60" stroke="url(#arrowb)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M66 -66 H112 A2 2 0 0 1 114 -64 V-18" fill="none" stroke="url(#arrowb)" stroke-width="10"
+          stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- right: serif "T" monogram — an original nod to Typora's typographic identity, not their logo -->
+  <g transform="translate(1050 200)">
+    <rect x="-70" y="-70" width="140" height="140" rx="28" fill="#EDE2CC"/>
+    <text x="0" y="34" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="92" font-weight="700" fill="#3A342A">T</text>
+  </g>
+
+  <!-- title -->
+  <text x="600" y="330" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#F2EBDD" font-weight="600">
+    Typora Markdown Editor
+  </text>
+  <text x="600" y="365" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#9A9488" letter-spacing="0.5">
+    Open markdown files in Typora — one click, one shortcut
+  </text>
+</svg>
