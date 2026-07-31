@@ -29,3 +29,7 @@ node_modules/**
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Design artefacts (keep icon.png and banner.png, exclude sources)
+design-artefacts/*.svg
+design-artefacts/icon-512.png

@@ -5,6 +5,19 @@ All notable changes to the "Typora Markdown Editor" extension will be documented
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-07-31
+
+### Added
+- Extension icon on the VS Code Marketplace and Extensions sidebar
+- Gallery banner with dark theme for marketplace listing
+- Banner image at the top of README for branded first impression
+- Custom Typora-branded toolbar button icon (replaces generic codicon)
+
+### Changed
+- `.vscodeignore` updated to exclude design source files from package
+
+---
+
 ## [0.1.0] - 2024-01-15
 
 ### Added
@@ -69,4 +82,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+[1.2.0]: https://github.com/typora-vscode/typora-markdown-editor/releases/tag/v1.2.0
 [0.1.0]: https://github.com/typora-vscode/typora-markdown-editor/releases/tag/v0.1.0

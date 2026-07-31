@@ -89,4 +89,15 @@ describe('extension', () => {
   it('deactivate does not throw', () => {
     expect(() => deactivate()).not.toThrow();
   });
+
+  it('command icon uses custom Typora SVG paths', () => {
+    const pkg = require('../package.json');
+    const command = pkg.contributes.commands.find(
+      (c: any) => c.command === 'typora-markdown-editor.openInTypora'
+    );
+    expect(command.icon).toEqual({
+      light: 'resources/typora-icon-light.svg',
+      dark: 'resources/typora-icon-dark.svg',
+    });
+  });
 });
